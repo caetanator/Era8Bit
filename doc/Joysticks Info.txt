@@ -2,9 +2,9 @@
 Kempston Joystick
 =================
 
-Table: IN 31 return values (can be OR'ed), only the lower 5 bits are valid
+Table: IN 31 (1Fh) return values (can be OR'ed), only the lower 5 bits are valid
 +-----+---------+-------------+--------+
-| Bit | Decimal | Bit Pattern |  Joy   |
+| Bit | Decimal | Bit Pattern |  Joy 1 |
 +-----+---------+-------------+--------+
 | --- |       0 |    xxx00000 | Center |
 | D0  |       1 |    xxx00001 | Right  |
@@ -15,7 +15,7 @@ Table: IN 31 return values (can be OR'ed), only the lower 5 bits are valid
 +-----+---------+-------------+--------+
 | --- |      31 |    00011111 | Mask   |
 +-----+---------+-------------+--------+
-NOTE: xxx is normaly 000 (bin 00000000 = dec 0), some clone interfaces use D6 to D7 for extra buttons.
+NOTE: xxx is normally 000 (bin 00000000 = dec 0), some clone interfaces use D6 to D7 for extra buttons.
 
 Joystick Direction (decimal values):
 
@@ -87,29 +87,29 @@ Joystick Direction (decimal values):
 Sinclair Joysticks (ZX Interface II/+2/+3)
 ==================
 
-Table: Keyboard layout
+Table: Keyboard layout and I/O port address
 +-----------------+------------------------------------------+
-|   (High Byte)   |                  IN Bit                  |
-|       $FE       |     D4     |      D3      | D2 | D1 | D0 |
-+-----------------+------------+--------------+----+----+----+
-| $FE (%11111110) | CAPS SHIFT |       Z      |  X |  C |  V |
-+-----------------+------------+--------------+----+----+----+
-| $FD (%11111101) |      A     |       S      |  D |  F |  G |
-+-----------------+------------+--------------+----+----+----+
-| $FB (%11111011) |      Q     |       W      |  E |  R |  T |
-+-----------------+------------+--------------+----+----+----+
-| $F7 (%11110111) |      1     |       2      |  3 |  4 |  5 |
-+-----------------+------------+--------------+----+----+----+
-| $EF (%11101111) |      0     |       9      |  8 |  7 |  6 |
-+-----------------+------------+--------------+----+----+----+
-| $DF (%11011111) |      P     |       O      |  I |  U |  Y |
-+-----------------+------------+--------------+----+----+----+
-| $BF (%10111111) |    ENTER   |       L      |  K |  J |  H |
+|   I/O Address   |                  IN Bit                  |
+|      $__FE      |     D4     |      D3      | D2 | D1 | D0 |
 +-----------------+------------+--------------+----+----+----+
 | $7F (%01111111) |    SPACE   | SYMBOL SHIFT |  M |  N |  B |
 +-----------------+------------+--------------+----+----+----+
+| $BF (%10111111) |    ENTER   |       L      |  K |  J |  H |
++-----------------+------------+--------------+----+----+----+
+| $DF (%11011111) |      P     |       O      |  I |  U |  Y |
++-----------------+------------+--------------+----+----+----+
+| $EF (%11101111) |      0     |       9      |  8 |  7 |  6 |
++-----------------+------------+--------------+----+----+----+
+| $F7 (%11110111) |      1     |       2      |  3 |  4 |  5 |
++-----------------+------------+--------------+----+----+----+
+| $FB (%11111011) |      Q     |       W      |  E |  R |  T |
++-----------------+------------+--------------+----+----+----+
+| $FD (%11111101) |      A     |       S      |  D |  F |  G |
++-----------------+------------+--------------+----+----+----+
+| $FE (%11111110) | CAPS SHIFT |       Z      |  X |  C |  V |
++-----------------+------------+--------------+----+----+----+
 
-Table: IN 61438 ($EFFE) and IN 63486 (F7FE) return values (can be AND'ed), only the lower 5 bits are valid
+Table: IN 61438 (EFFEh) [Joy 1] and IN 63486 (F7FEh) [Joy 2] return values (can be AND'ed), only the lower 5 bits are valid
 +-----+---------+-------------+--------+--------+
 | Bit | Decimal | Bit Pattern | Joy 1  | Joy 2  |
 +-----+---------+-------------+--------+--------+
@@ -122,8 +122,8 @@ Table: IN 61438 ($EFFE) and IN 63486 (F7FE) return values (can be AND'ed), only 
 +-----+---------+-------------+--------+--------+
 | --- |      31 |    00011111 | Mask   | Mask   |
 +-----+---------+-------------+--------+--------+
-NOTE: xxx is normaly 1t1 on Issue 2 Spectrums 16/48K and 0t0 on other issues and models
-      (t = bit D6: is EAR socket state and can vary depending on the last thing played on the tape).
+NOTE: xxx is normally 1T1 on Issue 2 Spectrums 16/48K and 0T0 on other issues and models
+      (T = bit D6: is EAR socket state and can vary depending on the last thing played on the tape).
 
 Joystick Direction (decimal values):
       21 27 13          21 23 22
@@ -165,7 +165,7 @@ Joystick Direction (decimal values):
 
 * Z80 Assembler:
 
-  ; Read Sinclair Joystick 1
+  ; Read Sinclair Joystick 1/Right
   ; Usage Example: CALL SUB_READ_SINCLAIR_1
   ; Returns: A = Joystick State
   ; Bits: 4=Right, 3=Left, 2=Down, 1=Up, 0=Fire -- O => Pressed, 1 => Not Pressed
@@ -184,7 +184,7 @@ Joystick Direction (decimal values):
        CALL Z, SUB_HANDLE_FIRE1_PRESSED
        RET
 
-  ; Read Sinclair Joystick 2
+  ; Read Sinclair Joystick 2/Left
   ; Usage Example: CALL SUB_READ_SINCLAIR_2
   ; Returns: A = Joystick State
   ; Bits: 4=Fire, 3=Up, 2=Down, 1=Right, 0=Left -- O => Pressed, 1 => Not Pressed
@@ -252,7 +252,7 @@ For AY-3-8912 sound chip port 14/0Eh (General Purpose I/O Port A - IOA) in INPUT
 AY-3-8912 sound chip port 7/07h (Mixer Control and I/O Port Enable) bit 6 = 0.
 This is the only reliable way to read the TIMEX/Sinclair and TIMEX Computer 2068 joysticks ports!
 
-Table: OUT 245,14 + IN A,246   ; A = 1 -> Joy 1; 2 -> Joy 2; 3 -> A = Joy 1 & 2 ORed
+Table: OUT 245,14 + IN A,246   ; A = 1 -> Joy 1; 2 -> Joy 2; 3 -> A = Joy 1 & 2 OR'ed
 +-----+---------+-------------+--------+--------+
 | Bit | Decimal | Bit Pattern | Joy 1  | Joy 2  |
 +-----+---------+-------------+--------+--------+
@@ -265,13 +265,13 @@ Table: OUT 245,14 + IN A,246   ; A = 1 -> Joy 1; 2 -> Joy 2; 3 -> A = Joy 1 & 2 
 +-----+---------+-------------+--------+--------+
 | --- |     143 |    10001111 | Mask   | Mask   |
 +-----+---------+-------------+--------+--------+
-NOTE: xxx is allways 111 (bin 10100000 = dec 160).
+NOTE: xxx is always 111 (bin 10100000 = dec 160).
         1 DO: 0 indicates stick up
         2 D1: 0 indicates stick down 
         4 D2: 0 indicates stick left 
         8 D3: 0 indicates stick right 
       16-64 (D4, D5, D6): Not used (all ones)
-      128 D7: 0 indicates pushbutton depressed
+      128 D7: 0 indicates fire button pressed
 
 Joystick Direction (decimal values):
       250 254 246           250 254 246
@@ -284,20 +284,20 @@ Joystick Direction (decimal values):
 For AY-3-8912 sound chip port 14/0Eh (General Purpose I/O Port A - IOA) in OUTPUT mode. 
 AY-3-8912 sound chip port 7/07h (Mixer Control and I/O Port Enable) bit 6 = 1.
 
-Table: OUT 245,14 + OUT 246,MaskValue
-+-----+------------------------------------------------+
-| Bit |                   Mask Use                     |
-+-----+------------------------------------------------+
-| D0  | Joystick Up                         (0=active) |
-| D1  | Joystick Down                       (0=active) |
-| D2  | Joystick Left                       (0=active) |
-| D3  | Joystick Right                      (0=active) |
-| D4  | Usable in independent peripherals   (0=enable) |
-| D5  | IOA5 edge conector signal/BEU 16 MB (0=enable) |
-| D6  | Usable in independent peripherals   (0=enable) |
-| D7  | Joystick Fire                       (0=active) |
-+-----+------------------------------------------------+
-NOTE: I think that only D5 is valid to activate the the never 
+Table: OUT 245,14 + OUT 246,MASK_FLAGS
++-----+-------------------------------------------------+
+| Bit |                    Mask Use                     |
++-----+-------------------------------------------------+
+| D0  | Joystick Up                          (0=active) |
+| D1  | Joystick Down                        (0=active) |
+| D2  | Joystick Left                        (0=active) |
+| D3  | Joystick Right                       (0=active) |
+| D4  | Usable in independent peripherals?   (0=enable) |
+| D5  | IOA5 edge connector signal/BEU 16 MB (0=enable) |
+| D6  | Usable in independent peripherals?   (0=enable) |
+| D7  | Joystick Fire                        (0=active) |
++-----+-------------------------------------------------+
+NOTE: I think that only D5 is valid to activate the never 
       released TIMEX/Sinclair 2060 Bus Expansion Unit (BEU), 
       by setting it to 0. See:
       https://www.timexsinclair.com/article/the-mystery-of-the-missing-253/index.html
@@ -316,14 +316,15 @@ Table: OUT 245,14 + IN A,246   ; A = 1 -> Joy 1; 2 -> Joy 2; 3 -> A = Joy 1 & 2 
 +-----+---------+-------------+--------+--------+
 | --- |     143 |    10001111 | Mask   | Mask   |
 +-----+---------+-------------+--------+--------+
-NOTE: xxx is allways 111 (bin 10100000 = dec 160).
+NOTE: xxx is always 111 (bin 10100000 = dec 160).
         1 DO: 0 indicates stick up
         2 D1: 0 indicates stick down 
         4 D2: 0 indicates stick left 
         8 D3: 0 indicates stick right 
       16-64 (D4, D5, D6): last values sent to these bits
-      128 D7: 0 indicates pushbutton depressed
-
+      128 D7: 0 indicates fire button pressed
+      * In OUTPUT mode, the return bits are only valid if 
+        the corresponding mask bit is active/enabled (=0).
 
 
 * Timex BASIC:
@@ -357,16 +358,16 @@ NOTE: xxx is allways 111 (bin 10100000 = dec 160).
   ; Setup the Timex 2068 Joysticks port (14/0Eh) on the AY-3-8912 sound chip for input
   ; Usage Example: CALL SUB_SETUP_TIMEX_JOYSTICKS_PORT
   ; NOTE: This should be called once before start using SUB_READ_TIMEX_1 and SUB_READ_TIMEX_2 functions
-  ;       to insure that the joysticks state is returned in IN and not the OUT mask for port 14/0Eh
+  ;       to ensure that the joysticks state is returned in IN and not the OUT mask for port 14/0Eh
   SUB_SETUP_TIMEX_JOYSTICKS_PORT:
     LD A, $07      ; Register 7/7h of the AY-3-8912 sound chip, Mixer Control and I/O Port Enable register
-    OUT ($F5), A   ; Selects R7 as the active register, by outputing to port 245/F5h
+    OUT ($F5), A   ; Selects R7 as the active register, by outputting to port 245/F5h
     IN A, ($F6)    ; Reads the R7 current state mask value from port 246/F6h
     AND $BF        ; Clear bit 6 of R7 = Set R14/Port A of the AY-3-8912 sound chip as Input
     OUT ($F6), A   ; Writes the R7 new value on port 246/F6h
     RET
 
-  ; Read Timex 2068 Joystick 1
+  ; Read Timex 2068 Joystick 1/Left
   ; Usage Example: CALL SUB_READ_TIMEX_1
   ; Returns: A = Joystick State
   ; Bits: 0=Fire, 1=Up, 2=Down, 3=Right, 4=Left -- O => Pressed, 1 => Not Pressed
@@ -387,7 +388,7 @@ NOTE: xxx is allways 111 (bin 10100000 = dec 160).
        CALL Z, SUB_HANDLE_RIGHT1_PRESSED
        RET
 
-  ; Read Timex 2068 Joystick 2
+  ; Read Timex 2068 Joystick 2/Right
   ; Usage Example: CALL SUB_READ_TIMEX_2
   ; Returns: A = Joystick State
   ; Bits: 4=Fire, 3=Up, 2=Down, 1=Right, 0=Left -- O => Pressed, 1 => Not Pressed
