@@ -309,7 +309,8 @@
       <li><b>Amber (P3)</b>: Black &amp; Amber;</li>
       <li><b>Blue</b>: Black &amp; Blue;</li>
     </ul>
-    <b>Note:</b> Blue CRT monitors, were never popular, because blue is the colour that human beings see worst and blue phosphor brightness fades very quickly.
+    <b>Note:</b> Blue-colored monochrome CRT monitors were never very popular, as blue is the color that humans perceive with the greatest difficulty, and the glow of 
+                 blue phosphor loses its intensity very quickly — a combination that results in a highly flickering and uncomfortable image.
     </p>
     <h3>Microsoft Windows 2.0 &amp; NT 3.1 &amp; CE 2.0 BMP v2</h3>
     <p>
@@ -476,12 +477,12 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #BAEFE5;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #B0EFE0;">
                     <p style="text-align: center;">DIB Header v2</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #F2F50F;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #F0F00F;">
                     <p style="text-align: center;">
                       Color Table v1<br>
                       <span style="color: #ff0000; font-size: 10px;">* SEMI-OPTIONAL *</span>
@@ -640,12 +641,12 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #BAEFE5;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #B0EFE0;">
                     <p style="text-align: center;">Bitmap Header v1</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #F2F50F;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #F0F00F;">
                     <p style="text-align: center;">
                       Color Palette v1<br>
                       <span style="color: #FF0000; font-size: 10px;">* SEMI-OPTIONAL *</span>
@@ -732,13 +733,13 @@
     <p>&nbsp;</p>
     <h2>BMP File Windows DDB Bitmap Pixels, Windows Bitmap Pixels and OS/2 Bitmap Data</h2>
     <p>
-      For <i>Windows DDB Bitmap Pixels</i>, the pixels values follow immediately after the <i>File Header v1 +
+      For <i>Windows DDB Bitmap Pixels</i>, the pixels values follow immediately after the <i>File Resource Header +
       Windows DDB Header v1</i>.<br>
-      It consists of <code>Height</code> scan lines, with the size, in bytes of <code>ByteWidth</code>. Must be aligned to 8&hyphen;bit:<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;<code>ByteWidth = ((Width * BitsPerPixel) / 8) + 1;</code><br>
+      It consists of <code>Height</code> scan lines, with the size, in bytes of <code>ByteWidth</code>. Must be aligned to 8&hyphen;bit and divisible by 2:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>ByteWidth = 2 * (((BITMAP16.Width * BITMAP16.BitsPerPixel) + 15) / 16);</code><br>
       The total size of the <i>Windows DDB Bitmap Pixels</i>, can be calculated by the formula:<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;<code>DdbSize = BITMAP16.Height * BITMAP16.ByteWidth);</code><br>
-      Each pixel value occupies <code>BITMAP16.BitsPerPixel</code> bits on the scan line, from left to right.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<code>ddbSize = BITMAP16.Height * BITMAP16.ByteWidth);</code><br>
+      Each pixel value occupies <code>BITMAP16.BitsPerPixel</code> bits on the scan line, from left to right, top to bottom.<br>
       This value is an index to the Windows OS system palette. The padding is ignored and normally is 0.
     </p>
     <p>
@@ -756,7 +757,7 @@
       The padding is ignored and normally is 0.
     </p>
     <p>&nbsp;</p>
-    <h2>BMP File Header v1 + Windows DDB Header <span style="color: #00FF00;">(12 Bytes)</span></h2>
+    <h2>BMP File Resource Header + Windows DDB Header <span style="color: #00FF00;">(12 Bytes)</span></h2>
     <p>This header/structure has created for Microsoft Windows 1.01 bitmaps and supported until at least Windows 2.03. All the integer values are
       stored in little&hyphen;endian format (<i>i.e.</i> least&hyphen;significant byte first). It has a total size of 10 bytes.
     </p>
@@ -794,13 +795,13 @@
           <td>16&hyphen;bit unsigned</td>
           <td>ResourceFileType</td>
           <td class="classTextAlingLeft">
-            The following valid values are possible:
+            The following valid values are possible (<code>RT_BITMAP</code>=0x0002; <code>NONDISCARDABLE</code>=0x0000; <code>DISCARDABLE</code>=0x0100 or 0x1000):
             <ul>
               <li>
-                <b>0002h</b> (<code>RT_BITMAP</code>) - Resource Bitmap Non-Discardable;
+                <b>0002h</b> (<code>RT_BITMAP | NONDISCARDABLE</code>) - Resource Bitmap Non-Discardable;
               </li>
               <li>
-                <b>0102h</b> (<code>RT_BITMAP | 0x0100</code>) - Resource Bitmap Discardable.
+                <b>0102h</b> (<code>RT_BITMAP | DISCARDABLE</code>) - Resource Bitmap Discardable.
               </li>
             </ul>
           </td>
@@ -840,7 +841,7 @@
                 <b>0002h</b> (<code>RT_BITMAP</code>) - Resource Bitmap Non-Discardable;
               </li>
               <li>
-                <b>0102h</b> (<code>RT_BITMAP | 0x0100</code>) - Resource Bitmap Discardable.
+                <b>0102h</b> (<code>RT_BITMAP | DISCARDABLE</code>) - Resource Bitmap Discardable.
               </li>
             </ul>
           </td>
@@ -897,8 +898,8 @@
             The number of bits&hyphen;per&hyphen;pixel.<br>
             The following valid values are possible:
             <ul>
-              <li><b>1</b> - &nbsp;&nbsp;2 colours monochrome bitmap (MDA &amp; Hercules)</li>
-              <li><b>4</b> - &nbsp;16 colours bitmap (CGA &amp; EGA)</li>
+              <li><b>1</b> - 2 colours monochrome bitmap (CGA Mode 6 [640 × 200] &amp; Hercules)</li>
+              <li><b>4</b> - 16 colours bitmap (CGA &amp; EGA)</li>
               <li><b>8</b> - 256 colours bitmap (VGA)</li>
             </ul>
           </td>
