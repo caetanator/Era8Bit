@@ -7,7 +7,7 @@
     <meta name="robots" content="nofollow">
     <meta name="description" content="Microsoft Windows and IBM OS/2 BMP File Format.">
     <meta name="keywords" content="Jos&eacute; Caetano Silva, CaetanoSoft, BMP, BMP File Format, Bitmap, DIB, DDB, Windows, OS/2">
-    <meta name="author" content="&copy; 1995-2023 Jos&eacute; Caetano Silva. All Rights Reserved.">
+    <meta name="author" content="&copy; 1995-2026 Jos&eacute; Caetano Silva. All Rights Reserved.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Copyright Link -->
     <link rel="copyright" href="http://creativecommons.org/licenses/by-sa/3.0/">
@@ -263,14 +263,13 @@
       Usual file extensions are: <i>.bmp</i> (for File Header + DIB Header), <i>.dib</i> (for DIB Header) and <i>.ddb</i> (for DDB Header).
     </p>
     <p>
-      It's used by Microsoft Windows and the defunct IBM OS/2 operating systems (OS) as theirs native bitmap format, and it's widely used and supported by 
-      graphics programs and frameworks in the PC marketplace. Its basic design makes it a good as a general&hyphen;purpose format that can be used for colour or black &amp; white
+      It's used by Microsoft Windows and the defunct IBM OS/2 operating systems (OS) as theirs native bitmap format. It's widely used and supported by 
+      graphics programs and frameworks in the PC marketplace. Its basic design makes it a good as a general&hyphen;purpose format that can be used for colour or monochrome
       image storage (if file size is not a factor). The simplicity and widespread support makes easy to implement it on software applications.
     </p>
     <p>
       All the BMP versions originated on Intel based machines and thus share a common little&hyphen;endian heritage. The BMP file
-      format is otherwise hardware independent and can accommodate images with up to 32&hyphen;bit colour deep (1, 2, 4, 8, 16, 24, 32 and 64
-      bit&hyphen;per&hyphen;pixel).
+      format is otherwise hardware independent and can accommodate images with up to 32&hyphen;bit colour deep (1, 2, 4, 8, 16, 24, 32 and 64 bpp).
     </p>
     <p>
       There are currently four versions of BMP under Microsoft Windows (2, 3 [with NT and CE variations], 4 and 5) and two versions under IBM OS/2
@@ -301,7 +300,7 @@
       This defunct and short&hyphen;lived format is now often referred to as the original Windows <i>Device&hyphen;Dependent Bitmap</i> (DDB).
     </p>
     <p>
-      On monochrome displays, the colour palette is given by the CRT (Cathode-Ray Tube) monitor's phosphor screen used
+      On monochrome screens, colours are displayed in shades of the colour of the phosphor used in the cathode-ray tube (CRT) monitor
       <sup><a href="#cite_note-10">[10]</a></sup><sup><a href="#cite_note-11">[11]</a></sup>:
     <ul>
       <li><b>White (P4)</b>: Black &amp; White;</li>
@@ -309,14 +308,14 @@
       <li><b>Amber (P3)</b>: Black &amp; Amber;</li>
       <li><b>Blue</b>: Black &amp; Blue;</li>
     </ul>
-    <b>Note:</b> Blue-colored monochrome CRT monitors were never very popular, as blue is the color that humans perceive with the greatest difficulty, and the glow of 
-                 blue phosphor loses its intensity very quickly — a combination that results in a highly flickering and uncomfortable image.
+    <b>Note:</b> Blue-coloured monochrome CRT monitors were never very popular, as blue is the colour that humans perceive with the greatest difficulty, and the glow of 
+                 blue phosphor, used by these, loses its intensity very quickly — a combination that results in a highly flickering and uncomfortable image.
     </p>
     <h3>Microsoft Windows 2.0 &amp; NT 3.1 &amp; CE 2.0 BMP v2</h3>
     <p>
-      As Windows 2.0 (released on 1987<sup><a href="#cite_note-1">[1]</a></sup>) was being developed, EGA<sup><a href="#cite_note-5">[5]</a></sup> ruled the graphics cards and 
-      VGA<sup><a href="#cite_note-7">[7]</a></sup> (8 bpp = maximum of 256 colours (of the possible 262,144 colours/18-bit colour deep 
-      [R<sub>6</sub>+G<sub>6</sub>+B<sub>6</sub>] output gamut) started to replace it by 1987. So, support for a programmable colour palette for 1 bpp, 4 bpp and 8 bpp 
+      When Windows 2.0 was released on 1987<sup><a href="#cite_note-1">[1]</a></sup>), EGA<sup><a href="#cite_note-5">[5]</a></sup> ruled the graphics cards and 
+      IBM's Video Graphics Array (VGA)<sup><a href="#cite_note-7">[7]</a></sup> (8 bpp = maximum of 256 colours (of the possible 262,144 colours/18-bit colour deep 
+      [R<sub>6</sub>+G<sub>6</sub>+B<sub>6</sub>] output gamut) started to replace it. So, support for a programmable colour palette for 1 bpp, 4 bpp and 8 bpp 
       was added to Windows OS and the BMP file format, allowing user&hyphen;definable colour data to be stored along with the bitmap data that used it. Also was added support for 
       24 bpp bitmaps with no palette. No compression was supported.
     </p>
@@ -336,22 +335,24 @@
       The Windows <i>BMP File Format</i> v2 as the following structure: <br>
       <b>File Header v1 + DIB Header v2 + Color Palette v1 + Bitmap Pixels</b>.
     </p>
-    <h3>IBM OS/2 1.x BMP v1</h3>
+    <h3>IBM OS/2 1.0 BMP v1</h3>
     <p>
-      IBM OS/2 1.0 (released in 1987<sup><a href="#cite_note-2">[2]</a></sup>) BMP and Windows 2.0 BMP file formats are identical and compatible, because during the 
-      development OS/2 1.x OS, Microsoft shared responsibility with IBM, while developing its own Windows 2.xx OS.
+      The BMP file formats used in IBM OS/2 1.0 (released in 1987<sup><a href="#cite_note-2">[2]</a></sup>) and Mcrosoft Windows 2.0 are identical and compatible;
+      this is because, during the development of the OS/2 1.0 OS (Operating System), Microsoft shared responsibility with IBM while simultaneously developing its
+      own OS, Windows 2.0. Consequently, the same format was used in both operating systems.
     </p>
-    <p>  
-      Thus, the Microsoft Windows <i>BMP File Format</i> v2 and the IBM OS/2 <i>BMP File Format</i> v1, are the same, except for the OS/2 icons, pointers/cursors and 
-      bitmaps array, since Microsoft opted for other file formats for Windows 2.xx icons and cursors/pointers (<i>.ico</i> for icons, <i>.cur</i> for cursors/pointers) 
-      and no bitmaps array support, opposite to IBM OS/2 1.x that used it extended BMP format.
+    <p>
+      Therefore, the Microsoft Windows <i>BMP File Format</i> v2 and the IBM OS/2 <i>BMP File Format</i> are identical, with the exception that in the latter OS, 
+      the format is used for storing icons, pointers/cursors and bitmap arrays, whereas the Windows OS uses different formats (<i>.ico</i> for icons, <i>.cur</i> for
+      pointers/cursors, and it does not include support for bitmap arrays).
     </p>
     <h3>Microsoft Windows 3.0 &amp; NT 3.1 &amp; CE 1.0 BMP v3</h3>
     <p>
-      When Microsoft Windows 3.0 (released on 1990<sup><a href="#cite_note-1">[1]</a></sup>) hit the market, VGA<sup><a href="#cite_note-7">[7]</a></sup> 
-      with 640&thinsp;&times;&thinsp;480 resolution and 8-bit colour deep / 256 colours (from a palette of 262,144 colours [18-bit palette]) were the norm. 
-      SVGA<sup><a href="#cite_note-8">[8]</a></sup> (Super VGA) and XGA<sup><a href="#cite_note-9">[9]</a></sup> graphics cards with 2D acceleration and 
-      High Colour (15/16-bit)<sup><a href="#cite_note-12">[12]</a></sup> and/or True Colour (24-bit)<sup><a href="#cite_note-13">[13]</a></sup> were becoming the standard.
+      In 1990, Microsoft released Windows 3.0<sup><a href="#cite_note-1">[1]</a></sup>. The market had standardized on the VGA<sup><a href="#cite_note-7">[7]</a></sup>
+      graphics card, with a resolution of 640 × 480 and a colour depth of 8-bit / 256 colours (drawn from a palette of 262,144 colors [an 18-bit palette]).
+      SVGA<sup><a href="#cite_note-8">[8]</a></sup> (Super VGA) and XGA (eXtended Graphics Array)<sup><a href="#cite_note-9">[9]</a></sup>  cards — featuring 2D acceleration
+      and support for High Colour (15/16-bit)<sup><a href="#cite_note-12">[12]</a></sup> and/or True Colour (24-bit)<sup><a href="#cite_note-13">[13]</a></sup> — were
+      becoming the norm.
     </p>
     <p>
       So, the DIB Header structure was expanded by adding Run-Length Encoding (RLE)<sup><a href="#cite_note-14">[14]</a></sup> compression for 4 bpp and 8 bpp bitmaps, was optimized 
@@ -363,18 +364,21 @@
       &nbsp;&nbsp;&nbsp;&nbsp;<b>File Header v1 + DIB Header v3 + Color Palette v2 + Bitmap Pixels</b>.
     </p>
     <h3>IBM OS/2 2.0 BMP v2</h3>
-    <p> 
-      IBM OS/2 2.0 (released on 1993 <sup><a href="#cite_note-2">[2]</a></sup>), also used the Windows 3.xx BMP file format as its base and maintaining compatibility with 
-      Windows 3.xx. IBM added some little used features that were exclusive of OS/2 <i>BMP File Format</i> v2:
+    <p>
+      In 1993, IBM released OS/2 2.0<sup><a href="#cite_note-2">[2]</a></sup>. At this time Microsoft no longer cooperated with IBM on the OS/2 OS development.
+    <br>
+      The OS/2 <i>BMP File Format</i> v2 and the Windows <i>BMP File Format</i> v3 share the same base for maintaining compatibility with 
+      Microsof Windows 3.xx.
+    <br>
+     IBM's just added some rarely used features that were exclusive of OS/2 <i>BMP File Format</i> v2:
     <ul>
-      <li>Huffman 1D compression for 1 bpp bitmaps;</li>
-      <li>RLE compression for 24 bpp bitmaps;</li>
-      <li>Halftoning.</li>
+      <li>Huffman 1D compression — for 1 bpp bitmaps;</li>
+      <li>Halftoning (PANDA, Super-Circle and Error Diffusion) — for Huffman 1D compression.</li>
+      <li>RLE compression — for 24 bpp bitmaps;</li>
     </ul>
-    <b>Note:</b> At this time Microsoft no longer cooperated with IBM on OS/2 development.
     </p>
     <p>
-      The IBM OS/2 v2.x and above, supported 3 versions (<i>aka</i> sizes) of OS/2 <i>BMP File Format</i> v2 file format:
+      The IBM OS/2 2.0 and above, supported 3 versions (<i>aka</i> sizes) of OS/2 <i>BMP File Format</i> v2 file format:
     <ul>
       <li>16 Bytes: Same as Windows BMP v2 and OS/2 v1, but with the fields optimized for 32-bit (<code>DWORD</code>) and uses the <i>Color Palette</i> v2 (4 bytes per entry, 
         BGRA = 1 <code>DWORD</code>), except that Huffman 1D and 24-bit RLE compression is not supported by the Windows OS APIs;
@@ -382,25 +386,25 @@
       <li>40 Bytes: Same as Windows BMP v3, except that Huffman 1D and 24-bit RLE compression is not supported by the Windows OS APIs and
         16 and 32 bpp colour deep aren't supported by OS/2 OS APIs;
       </li>
-      <li>64 Bytes: Supports all OS/2 BMP v2 functionality like Huffman 1D and 24-bit RLE compression, halftoning.</li>
+      <li>64 Bytes: Supports all OS/2 BMP v2 functionality like Huffman 1D (with or without halftoning) and 24-bit RLE compression.</li>
     </ul>
     </p>
     <h3>Microsoft Windows NT 3.5 BMP v3</h3>
     <p>
-      The BMP file format created Windows NT 3.5 (released on 1994<sup><a href="#cite_note-1">[1]</a></sup>) is the same as Windows 3.xx, but with 
+      The BMP file format created Windows NT 3.5 (released on 1994<sup><a href="#cite_note-1">[1]</a></sup>) is the same as Windows 3.0, but with 
       16 bpp and 32 bpp bitmaps support, by adding 3 <code>DWORD</code> RGB bitfields masks after the DIB header v3 and before the optional <i>Color Palette</i> v2 for 
-      15/16 bpp and 32 bpp images.
+      15/16 bpp and 32 bpp images. The compression field must be <code>BI_BITFIELDS</code>.
     </p>
     <h3>Microsoft Windows CE 1.0 BMP v3</h3>
     <p>
-      For Microsoft Windows CE 1.0 (released on 1996 <sup><a href="#cite_note-1">[1]</a></sup>), Microsoft changed the specification of Windows 3.xx, in order that 2 bpp 
+      For Microsoft Windows CE 1.0 (released on 1996 <sup><a href="#cite_note-1">[1]</a></sup>), Microsoft changed the specification of Windows 3.0, in order that 2 bpp 
       (4 greyscale colours palette) bitmaps could be supported [only] by Windows CE OS family. This is the only colour deep and DIB header structure supported by Windows CE 1.0.
     </p>
-    <h3>Microsoft Windows CE 5.0 BMP v3</h3>
+    <h3>Microsoft Windows CE 4.0 + .NET BMP v3</h3>
     <p>
-      For Microsoft Windows CE 5 + .NET (released on 2004 <sup><a href="#cite_note-1">[1]</a></sup>), Microsoft extended the specification of Windows CE BMP v3, in order that 
+      For Microsoft Windows CE 4.0 (released on 2002 <sup><a href="#cite_note-1">[1]</a></sup>), Microsoft further extended the specification of Windows CE <i>BMP File Format</i> v3, in order that 
       16 bpp and 32 bpp bitmaps support could be added to the Windows CE OS family, by adding 4 <code>DWORD</code> bitfields masks after the DIB header v3 and before the 
-      optional Color Palette v2 for 15/16 bpp and 32 bpp image (similar to Windows NT BMP v3).
+      optional Color Palette v2 for 15/16 bpp and 32 bpp image (similar to Windows NT BMP v3). The compression field must be <code>BI_ALPHABITFIELDS</code>.
     </p>
     <h3>Microsoft Windows 95 &amp; NT 4 BMP v4</h3>
     <p>
