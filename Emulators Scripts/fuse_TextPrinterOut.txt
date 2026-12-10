@@ -1,0 +1,2 @@
+  10 PRINT "RS-232 Serial or Centronics Parallel Printer"
+  20 GO TO 10

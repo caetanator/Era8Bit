@@ -1,0 +1,46 @@
+Name,Location,Machine,Parameters,Type,Type PT,Media,Media PT,Extra Hardware,Extra Hardware PT
+Alley Cat,,MS-DOS,"""" -exit -c 'CD C:\\Games\\ALLEYC~1' -c 'RunMe.bat' -userconf,Game,Jogo,,,,
+Arkanoid II - Revenge of DoH,,MS-DOS,"""" -exit -c 'CD C:\\Games\\ARKANO~1' -c 'RunMe.bat' -userconf,Game,Jogo,,,,
+Arkanoid,Emulators/Commodore/Programs/C64/Tapes/Games/Arkanoid/Arkanoid_0464.tap,C64,-joydev1 4 -joydev2 1 -autostart,Game,Jogo,Tape,Cassete,,
+Arkanoid,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/Arkanoid/Arkanoid.tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+Battle Chess,,MS-DOS,"""" -exit -c 'CD C:\\Games\\BATTLE~1' -c 'RunMe.bat' -userconf,Game,Jogo,,,,
+Bomb Jack,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/Bomb Jack/BombJac1.tap,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+JetPac,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/JetPac/JetPac.tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+JetPac,Emulators/Sinclair/Programs/Spectrum 48K/Cartridges/ZX Interface II/Games/Jet Pac/Jet Pac.rom,ZX48,-m 48 --interface2 --joystick-1-output 3 --joystick-2-output 4 --if2cart,Game,Jogo,Cartridge,Cartucho,,
+Tranz Am,Emulators/Sinclair/Programs/Spectrum 48K/Cartridges/ZX Interface II/Games/Tranz Am/Tranz Am.rom,ZX48,-m 48 --interface2 --joystick-1-output 3 --joystick-2-output 4 --if2cart,Game,Jogo,Cartridge,Cartucho,,
+Burger Time,,MS-DOS,"""" -machine cga -exit -c 'CD C:\\Games\\BURGER~1' -c 'RunMe.bat' -userconf,Game,Jogo,,,,
+Commodore 128D (PAL @50Hz) + REU 512KB,,C128,-drive8type 1571 -drive9type 1581 -model c128 -power50 -pal -40col -VDC64KB -reu -reusize 512,Emulator,Simulador,,,in 40 column mode + Commodore 1581 3½” Floppy Drive,no modo de texto de 40 colunas + Unidade de Disquetes Commodore 1581 de 3½”
+Commodore 128D (PAL @50Hz),,C128,-drive8type 1571 -drive9type 1581 -model c128 -power50 -pal -40col -VDC64KB,Emulator,Simulador,,,in 40 column mode + Commodore 1581 3½” Floppy Drive,no modo de texto de 40 colunas + Unidade de Disquetes Commodore 1581 de 3½”
+Commodore 128DCR (PAL @50Hz),,C128,-drive8type 1573 -drive9type 1581 -model c128dcr -power50 -pal -80col -VDC64KB,Emulator,Simulador,,,in 80 column mode + Commodore 1581 3½” Floppy Drive,no modo de texto de 80 colunas + Unidade de Disquetes Commodore 1581 de 3½”
+Commodore 64C (PAL @50Hz),,C64,-drive8type 1542 -model c64c -power50 -pal,Emulator,Simulador,,,+ Commodore 1541-II 5¼” Floppy Drive,+ Unidade de Disquetes Commodore 1541-II de 5¼”
+Commodore VIC-20 (PAL @50Hz),,VIC20,-drive8type 1540 -model vic20 -power50 -pal,Emulator,Simulador,,,+ Commodore 1540 5¼” Floppy Drive,+ Unidade de Disquetes Commodore 1540 de 5¼”
+SID Player (PAL @50Hz),,VSID,-power50 -pal,Emulator,Simulador,,,,
+DOOM (Demo),,MS-DOS,"""" -exit -c 'CD C:\\Games\\DOOM' -c 'RunMe.bat' -userconf,Game,Jogo,,,,
+DOSBox Manual,https://www.dosbox.com/DOSBoxManual.html,Link,MS-DOS,Link,Elo,,,DOSBox Manual,Manual do DOSBox
+Donkey Kong,Emulators/Commodore/Programs/C64/Tapes/Games/Donkey Kong/Donkey Kong.tap,C64,-joydev1 4 -joydev2 1 -autostart,Game,Jogo,Tape,Cassete,,
+FUSE Manual,/home/jcaetano/Emulators/Sinclair/docs/fuse.html,Link,Sinclair,Link,Elo,,,FUSE Manual,Manual do FUSE
+Ghosts'n Goblins Arcade,Emulators/Commodore/Programs/C64/Floppy Disks/Games/Ghosts'n Goblins Arcade/GhostNGoblinsArcade_N0S_IFFL_REU.d64,C64,-reu -reusize 256 -joydev1 4 -joydev2 1 -autostart,Game,Jogo,Floppy,Disquete,+ REU,+ REU
+Leisure Suit Larry,,MS-DOS,"""" -exit -c 'CD C:\\Games\\XXX-AD~1\\LEISUR~1' -c 'RunMe.bat' -userconf,Game-X,Jogo-X,,,,
+Ms Pac-Man,Emulators/Commodore/Programs/C64/Cartridges/Games/Ms Pac-Man/MsPacMan.crt,C64,-joydev1 4 -joydev2 1 -cartcrt,Game,Jogo,Cartridge,Cartucho,,
+Paradise Café (Alternative),Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/XXX-Adults/Paradise Café/Paradise Café (alt).tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game-X,Jogo-X,Tape,Cassete,,
+Paradise Café,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/XXX-Adults/Paradise Café/Paradise-Cafe.tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game-X,Jogo-X,Tape,Cassete,,
+Patricio Carteiro,Emulators/Sinclair/Programs/Timex TC2068/Tapes/Games/Patricio Carteiro/Patricio Carteiro.tzx,TC2068,-m 2068 --joystick-1-output 5 --joystick-2-output 6 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+Sinclair ZX Spectrum +128K,,ZX128,-m 128 --interface2 --joystick-1-output 3 --joystick-2-output 4 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,+ Interface II,+ Interface II
+Sinclair ZX Spectrum +128K,,ZX128,-m 128 --kempston --joystick-1-output 2 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,+ Kempston Joystick,+ Joystick Kempston
+Sinclair ZX Spectrum +128K,,ZX128,-m 128 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,,
+Sinclair ZX Spectrum +2,,ZX+2,-m plus2 --joystick-1-output 3 --joystick-2-output 4 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,,
+Sinclair ZX Spectrum +2A,,ZX+2,-m plus2a --joystick-1-output 3 --joystick-2-output 4 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,,
+Sinclair ZX Spectrum +3,,ZX+3,-m plus3 --joystick-1-output 3 --joystick-2-output 4 --printer --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,,
+Sinclair ZX Spectrum 16K,,ZX48,-m 16 --interface1 --interface2 --joystick-1-output 3 --joystick-2-output 4 --zxprinter --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,+ Interface I + Interface II + ZX Printer,+ Interface I + Interface II + ZX Printer
+Sinclair ZX Spectrum 16K,,ZX48,-m 16 --kempston --joystick-1-output 2,Emulator,Simulador,,,+ Kempston Joystick,+ Joystick Kempston
+Sinclair ZX Spectrum 48K,,ZX48,-m 48 --interface1 --interface2 --joystick-1-output 3 --joystick-2-output 4 --zxprinter --textfile fuse_TextPrinterOut.txt --graphicsfile fuse_ZxPrinterGraphicsOut.pbm,Emulator,Simulador,,,+ Interface I + Interface II + ZX Printer,+ Interface I + Interface II + ZX Printer
+Sinclair ZX Spectrum 48K,,ZX48,-m 48 --kempston --joystick-1-output 2,Emulator,Simulador,,,+ Kempston Joystick,+ Joystick Kempston
+Sinclair ZX Spectrum 48K,,ZX48,-m 48,Emulator,Simulador,,,,
+The Hobbit,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/Adventures/The Hobbit/The Hobbit v1.2.tzx,ZX48,-m 48 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Adventure,Aventura,Tape,Cassete,,
+Timex Computer 2048,,TC2048,-m 2048 --joystick-1-output 2,Emulator,Simulador,,,,
+Timex Computer 2068,,TC2068,-m 2068 --joystick-1-output 5 --joystick-2-output 6,Emulator,Simulador,,,,
+Timex Computer 2068,,TC2068,-m 2068 --kempston --joystick-1-output 2,Emulator,Simulador,,,+ Kempston Joystick,+ Joystick Kempston
+VICE Manual,/home/jcaetano/Emulators/Commodore/docs/vice.pdf,Link,Commodore,Link,Elo,,,VICE Manual,Manual do VICE
+West Bank,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/West Bank/West Bank.tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+Knight Lore,Emulators/Sinclair/Programs/Spectrum 48K/Tapes/Games/Knight Lore/Knight Lore (1984)(Ultimate Play The Game).tzx,ZX48,-m 48 --kempston --joystick-1-output 2 --loading-sound --fastload --detect-loader --accelerate-loader --tape,Game,Jogo,Tape,Cassete,,
+

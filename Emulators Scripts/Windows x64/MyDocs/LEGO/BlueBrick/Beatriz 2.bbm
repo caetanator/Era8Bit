@@ -1,0 +1,1275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Map>
+  <Version>9</Version>
+  <nbItems>56</nbItems>
+  <BackgroundColor>
+    <IsKnownColor>true</IsKnownColor>
+    <Name>Green</Name>
+  </BackgroundColor>
+  <Author>Beatriz Almeida Pinto</Author>
+  <LUG>Unknown LUG</LUG>
+  <Event>Unknown Event</Event>
+  <Date>
+    <Day>17</Day>
+    <Month>12</Month>
+    <Year>2021</Year>
+  </Date>
+  <Comment />
+  <ExportInfo>
+    <ExportPath>LEGO Tracks - Beatriz 2.png</ExportPath>
+    <ExportFileType>4</ExportFileType>
+    <ExportArea>
+      <X>0</X>
+      <Y>0</Y>
+      <Width>0</Width>
+      <Height>0</Height>
+    </ExportArea>
+    <ExportScale>0</ExportScale>
+    <ExportWatermark>true</ExportWatermark>
+    <ExportElectricCircuit>false</ExportElectricCircuit>
+    <ExportConnectionPoints>false</ExportConnectionPoints>
+  </ExportInfo>
+  <SelectedLayerIndex>1</SelectedLayerIndex>
+  <Layers>
+    <Layer type="grid" id="67100666">
+      <Name>Layer 1</Name>
+      <Visible>true</Visible>
+      <Transparency>100</Transparency>
+      <HullProperties isVisible="false">
+        <hullColor>
+          <IsKnownColor>true</IsKnownColor>
+          <Name>Black</Name>
+        </hullColor>
+        <hullThickness>1</hullThickness>
+      </HullProperties>
+      <GridColor>
+        <IsKnownColor>false</IsKnownColor>
+        <Name>ff000000</Name>
+      </GridColor>
+      <GridThickness>2</GridThickness>
+      <SubGridColor>
+        <IsKnownColor>false</IsKnownColor>
+        <Name>ff808080</Name>
+      </SubGridColor>
+      <SubGridThickness>1</SubGridThickness>
+      <GridSizeInStud>32</GridSizeInStud>
+      <SubDivisionNumber>4</SubDivisionNumber>
+      <DisplayGrid>true</DisplayGrid>
+      <DisplaySubGrid>true</DisplaySubGrid>
+      <DisplayCellIndex>true</DisplayCellIndex>
+      <CellIndexFont>
+        <FontFamily>Arial</FontFamily>
+        <Size>18</Size>
+        <Style>Regular</Style>
+      </CellIndexFont>
+      <CellIndexColor>
+        <IsKnownColor>false</IsKnownColor>
+        <Name>ff000000</Name>
+      </CellIndexColor>
+      <CellIndexColumnType>0</CellIndexColumnType>
+      <CellIndexRowType>1</CellIndexRowType>
+      <CellIndexCorner>
+        <X>0</X>
+        <Y>0</Y>
+      </CellIndexCorner>
+    </Layer>
+    <Layer type="brick" id="67100667">
+      <Name>Layer 2</Name>
+      <Visible>true</Visible>
+      <Transparency>100</Transparency>
+      <HullProperties isVisible="false">
+        <hullColor>
+          <IsKnownColor>true</IsKnownColor>
+          <Name>Black</Name>
+        </hullColor>
+        <hullThickness>1</hullThickness>
+      </HullProperties>
+      <DisplayBrickElevation>false</DisplayBrickElevation>
+      <Bricks>
+        <Brick id="67101333">
+          <DisplayArea>
+            <X>75.00653</X>
+            <Y>139.9432</Y>
+            <Width>18.125</Width>
+            <Height>11.5</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>180</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101334">
+              <LinkedTo>67101168</LinkedTo>
+            </Connexion>
+            <Connexion id="67101335">
+              <LinkedTo>67101331</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101330">
+          <DisplayArea>
+            <X>60.77301</X>
+            <Y>131.9588</Y>
+            <Width>18.57258</Width>
+            <Height>16.27871</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>202.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101331">
+              <LinkedTo>67101335</LinkedTo>
+            </Connexion>
+            <Connexion id="67101332">
+              <LinkedTo>67101328</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101327">
+          <DisplayArea>
+            <X>51.38</X>
+            <Y>120.1756</Y>
+            <Width>16.21168</Width>
+            <Height>18.59817</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>225</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101328">
+              <LinkedTo>67101332</LinkedTo>
+            </Connexion>
+            <Connexion id="67101329">
+              <LinkedTo>67101325</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101324">
+          <DisplayArea>
+            <X>48.25781</X>
+            <Y>106.3506</Y>
+            <Width>11.40173</Width>
+            <Height>18.14206</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>247.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101325">
+              <LinkedTo>67101329</LinkedTo>
+            </Connexion>
+            <Connexion id="67101326">
+              <LinkedTo>67101322</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101321">
+          <DisplayArea>
+            <X>48.25647</X>
+            <Y>89.44337</Y>
+            <Width>11.49999</Width>
+            <Height>18.125</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>270</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101322">
+              <LinkedTo>67101326</LinkedTo>
+            </Connexion>
+            <Connexion id="67101323">
+              <LinkedTo>67101319</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101318">
+          <DisplayArea>
+            <X>51.46222</X>
+            <Y>75.20978</Y>
+            <Width>16.27871</Width>
+            <Height>18.57258</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>292.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101319">
+              <LinkedTo>67101323</LinkedTo>
+            </Connexion>
+            <Connexion id="67101320">
+              <LinkedTo>67101316</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101315">
+          <DisplayArea>
+            <X>60.9259</X>
+            <Y>65.81697</Y>
+            <Width>18.59816</Width>
+            <Height>16.21168</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101316">
+              <LinkedTo>67101320</LinkedTo>
+            </Connexion>
+            <Connexion id="67101317">
+              <LinkedTo>67101313</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101312">
+          <DisplayArea>
+            <X>75.20721</X>
+            <Y>62.69467</Y>
+            <Width>18.14205</Width>
+            <Height>11.40174</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>337.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101313">
+              <LinkedTo>67101317</LinkedTo>
+            </Connexion>
+            <Connexion id="67101314">
+              <LinkedTo>67101177</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101309">
+          <DisplayArea>
+            <X>156.1316</X>
+            <Y>62.69337</Y>
+            <Width>18.125</Width>
+            <Height>11.5</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101310">
+              <LinkedTo>67101171</LinkedTo>
+            </Connexion>
+            <Connexion id="67101311">
+              <LinkedTo>67101307</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101306">
+          <DisplayArea>
+            <X>169.9175</X>
+            <Y>65.89908</Y>
+            <Width>18.57258</Width>
+            <Height>16.27871</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>22.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101307">
+              <LinkedTo>67101311</LinkedTo>
+            </Connexion>
+            <Connexion id="67101308">
+              <LinkedTo>67101304</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101303">
+          <DisplayArea>
+            <X>181.7597</X>
+            <Y>75.62798</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101304">
+              <LinkedTo>67101308</LinkedTo>
+            </Connexion>
+            <Connexion id="67101305">
+              <LinkedTo>67101301</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101300">
+          <DisplayArea>
+            <X>193.0735</X>
+            <Y>86.94168</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101301">
+              <LinkedTo>67101305</LinkedTo>
+            </Connexion>
+            <Connexion id="67101302">
+              <LinkedTo>67101296</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101295">
+          <DisplayArea>
+            <X>204.1662</X>
+            <Y>98.21118</Y>
+            <Width>17.97944</Width>
+            <Height>17.89106</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB CROSSING X90.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="4">
+            <Connexion id="67101296">
+              <LinkedTo>67101302</LinkedTo>
+            </Connexion>
+            <Connexion id="67101297">
+              <LinkedTo>67101245</LinkedTo>
+            </Connexion>
+            <Connexion id="67101298">
+              <LinkedTo>67101293</LinkedTo>
+            </Connexion>
+            <Connexion id="67101299">
+              <LinkedTo>67101249</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101292">
+          <DisplayArea>
+            <X>215.7009</X>
+            <Y>109.5691</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101293">
+              <LinkedTo>67101298</LinkedTo>
+            </Connexion>
+            <Connexion id="67101294">
+              <LinkedTo>67101290</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101289">
+          <DisplayArea>
+            <X>227.0146</X>
+            <Y>120.8828</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101290">
+              <LinkedTo>67101294</LinkedTo>
+            </Connexion>
+            <Connexion id="67101291">
+              <LinkedTo>67101288</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101286">
+          <DisplayArea>
+            <X>237.9101</X>
+            <Y>131.959</Y>
+            <Width>18.57258</Width>
+            <Height>16.27871</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>202.5</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101287">
+              <LinkedTo>67101285</LinkedTo>
+            </Connexion>
+            <Connexion id="67101288">
+              <LinkedTo>67101291</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101283">
+          <DisplayArea>
+            <X>252.1436</X>
+            <Y>139.9433</Y>
+            <Width>18.125</Width>
+            <Height>11.5</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>180</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101284">
+              <LinkedTo>67101261</LinkedTo>
+            </Connexion>
+            <Connexion id="67101285">
+              <LinkedTo>67101287</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101280">
+          <DisplayArea>
+            <X>269.2687</X>
+            <Y>62.69337</Y>
+            <Width>18.125</Width>
+            <Height>11.5</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101281">
+              <LinkedTo>67101237</LinkedTo>
+            </Connexion>
+            <Connexion id="67101282">
+              <LinkedTo>67101278</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101277">
+          <DisplayArea>
+            <X>283.0547</X>
+            <Y>65.89897</Y>
+            <Width>18.57258</Width>
+            <Height>16.27871</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>22.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101278">
+              <LinkedTo>67101282</LinkedTo>
+            </Connexion>
+            <Connexion id="67101279">
+              <LinkedTo>67101275</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101274">
+          <DisplayArea>
+            <X>294.8085</X>
+            <Y>75.36278</Y>
+            <Width>16.21168</Width>
+            <Height>18.59816</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>45</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101275">
+              <LinkedTo>67101279</LinkedTo>
+            </Connexion>
+            <Connexion id="67101276">
+              <LinkedTo>67101272</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101271">
+          <DisplayArea>
+            <X>302.7408</X>
+            <Y>89.64388</Y>
+            <Width>11.40173</Width>
+            <Height>18.14205</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>67.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101272">
+              <LinkedTo>67101276</LinkedTo>
+            </Connexion>
+            <Connexion id="67101273">
+              <LinkedTo>67101269</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101268">
+          <DisplayArea>
+            <X>302.6438</X>
+            <Y>106.5682</Y>
+            <Width>11.5</Width>
+            <Height>18.125</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>90</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101269">
+              <LinkedTo>67101273</LinkedTo>
+            </Connexion>
+            <Connexion id="67101270">
+              <LinkedTo>67101266</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101265">
+          <DisplayArea>
+            <X>294.6594</X>
+            <Y>120.3542</Y>
+            <Width>16.27871</Width>
+            <Height>18.57258</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>112.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101266">
+              <LinkedTo>67101270</LinkedTo>
+            </Connexion>
+            <Connexion id="67101267">
+              <LinkedTo>67101263</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101262">
+          <DisplayArea>
+            <X>282.8762</X>
+            <Y>132.108</Y>
+            <Width>18.59817</Width>
+            <Height>16.21168</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>135</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101263">
+              <LinkedTo>67101267</LinkedTo>
+            </Connexion>
+            <Connexion id="67101264">
+              <LinkedTo>67101260</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101259">
+          <DisplayArea>
+            <X>269.0511</X>
+            <Y>140.0402</Y>
+            <Width>18.14206</Width>
+            <Height>11.40173</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>157.5</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101260">
+              <LinkedTo>67101264</LinkedTo>
+            </Connexion>
+            <Connexion id="67101261">
+              <LinkedTo>67101284</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101256">
+          <DisplayArea>
+            <X>155.9137</X>
+            <Y>140.0402</Y>
+            <Width>18.14206</Width>
+            <Height>11.40173</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>157.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101257">
+              <LinkedTo>67101255</LinkedTo>
+            </Connexion>
+            <Connexion id="67101258">
+              <LinkedTo>67101234</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101253">
+          <DisplayArea>
+            <X>169.7388</X>
+            <Y>132.108</Y>
+            <Width>18.59817</Width>
+            <Height>16.21168</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>135</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101254">
+              <LinkedTo>67101251</LinkedTo>
+            </Connexion>
+            <Connexion id="67101255">
+              <LinkedTo>67101257</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101250">
+          <DisplayArea>
+            <X>181.7596</X>
+            <Y>120.8827</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101251">
+              <LinkedTo>67101254</LinkedTo>
+            </Connexion>
+            <Connexion id="67101252">
+              <LinkedTo>67101248</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101247">
+          <DisplayArea>
+            <X>193.0733</X>
+            <Y>109.569</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101248">
+              <LinkedTo>67101252</LinkedTo>
+            </Connexion>
+            <Connexion id="67101249">
+              <LinkedTo>67101299</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101244">
+          <DisplayArea>
+            <X>215.7009</X>
+            <Y>86.94168</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101245">
+              <LinkedTo>67101297</LinkedTo>
+            </Connexion>
+            <Connexion id="67101246">
+              <LinkedTo>67101242</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101241">
+          <DisplayArea>
+            <X>227.0146</X>
+            <Y>75.62798</Y>
+            <Width>17.62589</Width>
+            <Height>17.62589</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101242">
+              <LinkedTo>67101246</LinkedTo>
+            </Connexion>
+            <Connexion id="67101243">
+              <LinkedTo>67101239</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101238">
+          <DisplayArea>
+            <X>238.0631</X>
+            <Y>65.81688</Y>
+            <Width>18.59816</Width>
+            <Height>16.21168</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>315</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101239">
+              <LinkedTo>67101243</LinkedTo>
+            </Connexion>
+            <Connexion id="67101240">
+              <LinkedTo>67101236</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101235">
+          <DisplayArea>
+            <X>252.3443</X>
+            <Y>62.69458</Y>
+            <Width>18.14205</Width>
+            <Height>11.40174</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>337.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101236">
+              <LinkedTo>67101240</LinkedTo>
+            </Connexion>
+            <Connexion id="67101237">
+              <LinkedTo>67101281</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101232">
+          <DisplayArea>
+            <X>140.1315</X>
+            <Y>143.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101233">
+              <LinkedTo>67101220</LinkedTo>
+            </Connexion>
+            <Connexion id="67101234">
+              <LinkedTo>67101258</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101229">
+          <DisplayArea>
+            <X>156.1314</X>
+            <Y>159.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101230">
+              <LinkedTo>67101197</LinkedTo>
+            </Connexion>
+            <Connexion id="67101231">
+              <LinkedTo>67101173</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101226">
+          <DisplayArea>
+            <X>188.1314</X>
+            <Y>159.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101227">
+              <LinkedTo>67101174</LinkedTo>
+            </Connexion>
+            <Connexion id="67101228">
+              <LinkedTo>67101224</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101223">
+          <DisplayArea>
+            <X>204.1314</X>
+            <Y>159.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101224">
+              <LinkedTo>67101228</LinkedTo>
+            </Connexion>
+            <Connexion id="67101225">
+              <LinkedTo>67101680</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101218">
+          <DisplayArea>
+            <X>107.944</X>
+            <Y>143.1307</Y>
+            <Width>33.25</Width>
+            <Height>14.25</Height>
+          </DisplayArea>
+          <MyGroup>67101214</MyGroup>
+          <PartNumber>TB SWITCH R40 RIGHT.8</PartNumber>
+          <Orientation>450</Orientation>
+          <ActiveConnectionPointIndex>3</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="4">
+            <Connexion id="67101219">
+              <LinkedTo>67101167</LinkedTo>
+            </Connexion>
+            <Connexion id="67101220">
+              <LinkedTo>67101233</LinkedTo>
+            </Connexion>
+            <Connexion id="67101221">
+              <LinkedTo>67101216</LinkedTo>
+            </Connexion>
+            <Connexion id="67101222">
+              <LinkedTo />
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101215">
+          <DisplayArea>
+            <X>128.569</X>
+            <Y>150.4432</Y>
+            <Width>8.124999</Width>
+            <Height>9.250001</Height>
+          </DisplayArea>
+          <MyGroup>67101214</MyGroup>
+          <PartNumber>TB CONNECTOR R40 RIGHT.8</PartNumber>
+          <Orientation>630</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101216">
+              <LinkedTo>67101221</LinkedTo>
+            </Connexion>
+            <Connexion id="67101217">
+              <LinkedTo>67101213</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101211">
+          <DisplayArea>
+            <X>131.251</X>
+            <Y>152.5151</Y>
+            <Width>12.0706</Width>
+            <Height>11.78019</Height>
+          </DisplayArea>
+          <MyGroup>67101214</MyGroup>
+          <PartNumber>TB CT R40 HALF.8</PartNumber>
+          <Orientation>562.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101212">
+              <LinkedTo>67101198</LinkedTo>
+            </Connexion>
+            <Connexion id="67101213">
+              <LinkedTo>67101217</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101206">
+          <DisplayArea>
+            <X>107.9441</X>
+            <Y>56.88087</Y>
+            <Width>33.25</Width>
+            <Height>14.25</Height>
+          </DisplayArea>
+          <MyGroup>67101202</MyGroup>
+          <PartNumber>TB SWITCH R40 LEFT.8</PartNumber>
+          <Orientation>90</Orientation>
+          <ActiveConnectionPointIndex>3</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="4">
+            <Connexion id="67101207">
+              <LinkedTo>67101176</LinkedTo>
+            </Connexion>
+            <Connexion id="67101208">
+              <LinkedTo>67101204</LinkedTo>
+            </Connexion>
+            <Connexion id="67101209">
+              <LinkedTo>67101170</LinkedTo>
+            </Connexion>
+            <Connexion id="67101210">
+              <LinkedTo />
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101203">
+          <DisplayArea>
+            <X>128.5691</X>
+            <Y>54.44337</Y>
+            <Width>8.125001</Width>
+            <Height>9.250001</Height>
+          </DisplayArea>
+          <MyGroup>67101202</MyGroup>
+          <PartNumber>TB CONNECTOR R40 LEFT.8</PartNumber>
+          <Orientation>270</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101204">
+              <LinkedTo>67101208</LinkedTo>
+            </Connexion>
+            <Connexion id="67101205">
+              <LinkedTo>67101200</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101199">
+          <DisplayArea>
+            <X>131.5519</X>
+            <Y>49.69797</Y>
+            <Width>12.01972</Width>
+            <Height>11.74335</Height>
+          </DisplayArea>
+          <MyGroup>67101202</MyGroup>
+          <PartNumber>TB CT R40 HALF.8</PartNumber>
+          <Orientation>-33.75002</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101200">
+              <LinkedTo>67101205</LinkedTo>
+            </Connexion>
+            <Connexion id="67101201">
+              <LinkedTo>67101194</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101196">
+          <DisplayArea>
+            <X>139.0064</X>
+            <Y>155.9432</Y>
+            <Width>18.125</Width>
+            <Height>11.49999</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>540</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101197">
+              <LinkedTo>67101230</LinkedTo>
+            </Connexion>
+            <Connexion id="67101198">
+              <LinkedTo>67101212</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101193">
+          <DisplayArea>
+            <X>139.2073</X>
+            <Y>46.69487</Y>
+            <Width>18.14205</Width>
+            <Height>11.40174</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2867.8</PartNumber>
+          <Orientation>337.5</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101194">
+              <LinkedTo>67101201</LinkedTo>
+            </Connexion>
+            <Connexion id="67101195">
+              <LinkedTo>67101191</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101190">
+          <DisplayArea>
+            <X>156.1316</X>
+            <Y>47.06857</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101191">
+              <LinkedTo>67101195</LinkedTo>
+            </Connexion>
+            <Connexion id="67101192">
+              <LinkedTo>67101188</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101187">
+          <DisplayArea>
+            <X>172.1316</X>
+            <Y>47.06857</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101188">
+              <LinkedTo>67101192</LinkedTo>
+            </Connexion>
+            <Connexion id="67101189">
+              <LinkedTo>67101185</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101184">
+          <DisplayArea>
+            <X>188.1316</X>
+            <Y>47.06857</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101185">
+              <LinkedTo>67101189</LinkedTo>
+            </Connexion>
+            <Connexion id="67101186">
+              <LinkedTo>67101182</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101181">
+          <DisplayArea>
+            <X>204.1316</X>
+            <Y>47.06857</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101182">
+              <LinkedTo>67101186</LinkedTo>
+            </Connexion>
+            <Connexion id="67101183">
+              <LinkedTo>67101179</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101178">
+          <DisplayArea>
+            <X>220.1316</X>
+            <Y>47.06857</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101179">
+              <LinkedTo>67101183</LinkedTo>
+            </Connexion>
+            <Connexion id="67101180">
+              <LinkedTo />
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101175">
+          <DisplayArea>
+            <X>92.13159</X>
+            <Y>63.06837</Y>
+            <Width>17</Width>
+            <Height>8.000003</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>180</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101176">
+              <LinkedTo>67101207</LinkedTo>
+            </Connexion>
+            <Connexion id="67101177">
+              <LinkedTo>67101314</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101172">
+          <DisplayArea>
+            <X>172.1314</X>
+            <Y>159.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101173">
+              <LinkedTo>67101231</LinkedTo>
+            </Connexion>
+            <Connexion id="67101174">
+              <LinkedTo>67101227</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101169">
+          <DisplayArea>
+            <X>140.1316</X>
+            <Y>63.06837</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>360</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101170">
+              <LinkedTo>67101209</LinkedTo>
+            </Connexion>
+            <Connexion id="67101171">
+              <LinkedTo>67101310</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101166">
+          <DisplayArea>
+            <X>92.13153</X>
+            <Y>143.0682</Y>
+            <Width>17</Width>
+            <Height>8.000003</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>180</Orientation>
+          <ActiveConnectionPointIndex>0</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101167">
+              <LinkedTo>67101219</LinkedTo>
+            </Connexion>
+            <Connexion id="67101168">
+              <LinkedTo>67101334</LinkedTo>
+            </Connexion>
+          </Connexions>
+        </Brick>
+        <Brick id="67101679">
+          <DisplayArea>
+            <X>220.1314</X>
+            <Y>159.0682</Y>
+            <Width>17</Width>
+            <Height>8</Height>
+          </DisplayArea>
+          <MyGroup />
+          <PartNumber>TB 2865.8</PartNumber>
+          <Orientation>0</Orientation>
+          <ActiveConnectionPointIndex>1</ActiveConnectionPointIndex>
+          <Altitude>0</Altitude>
+          <Connexions count="2">
+            <Connexion id="67101680">
+              <LinkedTo>67101225</LinkedTo>
+            </Connexion>
+            <Connexion id="67101681">
+              <LinkedTo />
+            </Connexion>
+          </Connexions>
+        </Brick>
+      </Bricks>
+      <Groups>
+        <Group id="67101214">
+          <PartNumber>TB COMBO SWITCH R40 PARALLEL RIGHT.SET</PartNumber>
+          <MyGroup />
+        </Group>
+        <Group id="67101202">
+          <PartNumber>TB COMBO SWITCH R40 PARALLEL LEFT.SET</PartNumber>
+          <MyGroup />
+        </Group>
+      </Groups>
+    </Layer>
+  </Layers>
+</Map>
