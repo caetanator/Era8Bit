@@ -1,11 +1,41 @@
-﻿using CaetanoSoft.Era8bit.Memory;
+﻿/**
+ * DockHeaderLrosStruct.cs
+ *
+ * PURPOSE
+ *  This is a library to read and write the contents of 8-bit related files (.TZX, .TAP, .DCK, .IMG, etc.).
+ *  This class read and writes from the .DCK media file format that stores Timex Command Cartridges for the 
+ *  Timex Sinclair/Computer 2068 (TS2068/TC2068) and Unipolbrit Komputer 2086 (UK2086).
+ *
+ * CONTACTS
+ *  Bug reports and feature requests for the "Era 8-bit -- Library" project:
+ *      https://github.com/caetanator/Era8Bit
+ *
+ * COPYRIGHT
+ *  Copyright (C) 2016-2026  José Caetano Silva
+ *  
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *  
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * HISTORY
+ *  2016-12-01: Created.
+ */
+
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 
-using CaetanoSoft.Utils;
 using CaetanoSoft.Utils.FileSystem.BinaryStreamUtils;
+using CaetanoSoft.Era8bit.Memory;
 
 namespace CaetanoSoft.Era8bit.FileFormats.DCK
 {
@@ -155,12 +185,19 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                                 case (int)Timex2068DefaultMemoryBanksIDsEnum.HOME:
                                 case (int)Timex2068DefaultMemoryBanksIDsEnum.DOCK:
                                     strAux = (i < 2) ? "ROM" : "RAM";
-                                    strAux = strAux + " from HOME Bank";
+                                    strAux += " from HOME Bank";
                                     break;
 
                                 case (int)Timex2068DefaultMemoryBanksIDsEnum.EXROM:
-                                    strAux = (i == 2) ? "ROM" : "ROM (Copy)";
-                                    strAux = strAux + " from EXROM Bank";
+                                    if (i < 2)
+                                    {
+                                        strAux = (i == 0) ? "ROM" : "ROM (Mirrored)";
+                                        strAux += " from EXROM Bank";
+                                    }
+                                    else
+                                    {
+                                        strAux = "RAM from HOME Bank";
+                                    }
                                     break;
 
                                 default:
@@ -175,20 +212,20 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                     {
                         // OK
                     }
-                    strAux = String.Format("\t{0} - (Rb={4:X2}h) [{1,5:####0} - {2,5:####0}] / [{1:X4}h - {2:X4}h]: {3}", 
+                    strAux = String.Format("  {0} - [{1,5:####0} - {2,5:####0}] / [{1:X4}h - {2:X4}h]: {3} * ReBits={4:X2}h",
                                 i, memoryBaseStart, memoryBaseEnd, strAux, reserved).ToString();
                     listRet.Add(new String[2] { null, strAux });
                 }
 
-                // Cartridge DOCK bank information
                 if (this.MemoryBankID == (int)Timex2068DefaultMemoryBanksIDsEnum.DOCK)
                 {
+                    // Cartridge DOCK bank information
                     if (this.CartridgeDockType == DockHeaderCartridgeTypeEnum.LROS)
                     {
                         // This is a LROS machine code program
-                        listRet.Add(new String[2] { "DOCK Memory Bank Type", "LROS" });
+                        listRet.Add(new String[2] { "DOCK Memory Bank Program Type", "LROS" });
 
-                        listRet.Add(new String[2] { "\tReserved (=0)", this.sLrosProgramHeader.LanguageType.ToString() });
+                        listRet.Add(new String[2] { "  Reserved (=0)", this.sLrosProgramHeader.LanguageType.ToString() });
 
                         if(this.sLrosProgramHeader.CartridgeType == (int)DockHeaderCartridgeTypeEnum.LROS)
                         {
@@ -198,19 +235,19 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                         {
                             strAux = String.Format("Unknown Language {0}", this.sLrosProgramHeader.CartridgeType).ToString();
                         }
-                        listRet.Add(new String[2] { "\tPrograming Language", strAux });
+                        listRet.Add(new String[2] { "  Programing Language", strAux });
 
                         strAux = String.Format("{0,5:####0} / {0:X4}h", this.sLrosProgramHeader.StartingCode).ToString();
-                        listRet.Add(new String[2] { "\tMachine Code Start Address", strAux });
+                        listRet.Add(new String[2] { "  Machine Code Start Address", strAux });
 
                         // Memory Chunk Specification
                         uint memChunks = (uint)this.sLrosProgramHeader.MemoryChunkSpecification;
-                        listRet.Add(new String[2] { "\tMemory Chunk Specification", "" });
+                        listRet.Add(new String[2] { "  Memory Chunk Specification", "" });
 
                         // NOTE: Bits 0-3 must he set to 1 for proper execution.
                         for (int i = 0; i < 8; i++)
                         {
-                            strAux = String.Format("\t\tChunk {0}: {1}", i, ((((memChunks & 1) == 0) ? "Present" : "Not Present"))).ToString();
+                            strAux = String.Format("    Chunk {0}: {1}", i, ((((memChunks & 1) == 0) ? "Present" : "Not Present"))).ToString();
                             listRet.Add(new String[2] { null, strAux });
                             memChunks = memChunks >> 1;
                         }
@@ -218,7 +255,7 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                     else if (this.CartridgeDockType == DockHeaderCartridgeTypeEnum.AROS)
                     {
                         // This is an AROS BASIC program with an optional machine code program
-                        listRet.Add(new String[2] { "DOCK Memory Bank Type", "AROS" });
+                        listRet.Add(new String[2] { "DOCK Memory Bank Program Type", "AROS" });
 
                         if (this.sArosProgramHeader.CartridgeType == (int)DockHeaderCartridgeTypeEnum.AROS)
                         {
@@ -228,12 +265,12 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                                     strAux = "BASIC";
                                     if (this.sArosProgramHeader.ReservedRAM > 0)
                                     {
-                                        strAux = " + Machine Code";
+                                        strAux = " + Z80 Machine Code";
                                     }
                                     break;
 
                                 case (int)DockHeaderLanguageTypeEnum.MACHINE_CODE:
-                                    strAux = "Machine Code";
+                                    strAux = "Z80 Machine Code";
                                     break;
 
                                 default:
@@ -245,22 +282,22 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                         {
                             strAux = String.Format("Unknown Type {0}", this.sArosProgramHeader.CartridgeType).ToString();
                         }
-                        listRet.Add(new String[2] { "\tPrograming Language", strAux });
+                        listRet.Add(new String[2] { "  Programing Language", strAux });
 
-                        if (this.CartridgeDockArosLanguage == DockHeaderLanguageTypeEnum.BASIC)
+                        if (this.sArosProgramHeader.LanguageType == (int)DockHeaderLanguageTypeEnum.BASIC)
                         {
                             // AROS BASIC
                             strAux = String.Format("{0,5:####0}", this.sArosProgramHeader.StartingCode).ToString();
-                            listRet.Add(new String[2] { "\tBASIC Code Start Line", strAux });
+                            listRet.Add(new String[2] { "  BASIC Code Start Line", strAux });
                         }
                         else
                         {
                             // AROS Machine Code
                             strAux = String.Format("{0,5:####0} / {0:X4}h", this.sArosProgramHeader.StartingCode).ToString();
-                            listRet.Add(new String[2] { "\tMachine Code Start Address", strAux });
+                            listRet.Add(new String[2] { "  Machine Code Start Address", strAux });
                         }
 
-                        listRet.Add(new String[2] { "\tReserved RAM for Machine Code", this.sArosProgramHeader.ReservedRAM.ToString() + " Bytes"});
+                        listRet.Add(new String[2] { "  Reserved RAM for Machine Code", this.sArosProgramHeader.ReservedRAM.ToString() + " Bytes"});
 
                         switch (this.sArosProgramHeader.AutoStartSpecification)
                         {
@@ -276,20 +313,25 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                                 strAux = String.Format("Unknown Autostart Specification {0}", this.sArosProgramHeader.AutoStartSpecification).ToString();
                                 break;
                         }
-                        listRet.Add(new String[2] { "\tProgram Autostarts", strAux });
+                        listRet.Add(new String[2] { "  Program Autostarts", strAux });
 
                         // Memory Chunk Specification
                         uint memChunks = (uint)this.sArosProgramHeader.MemoryChunkSpecification;
-                        listRet.Add(new String[2] { "\tMemory Chunk Specification", "" });
+                        listRet.Add(new String[2] { "  Memory Chunk Specification", "" });
 
-                        // NOTE: Bits 4 must he set to 1 for proper execution.
+                        // NOTE: Bits 1-4 must he set to 1 for proper execution.
                         for (int i = 0; i < 8; i++)
                         {
-                            strAux = String.Format("\t\tChunk {0}: {1}", i, ((((memChunks & 1) == 0) ? "Present" : "Not Present"))).ToString();
+                            strAux = String.Format("    Chunk {0}: {1}", i, ((((memChunks & 1) == 0) ? "Used at Startup" : "Not Used at Startup"))).ToString();
                             listRet.Add(new String[2] { null, strAux });
                             memChunks = memChunks >> 1;
                         }
                     }
+                }
+                else if (this.MemoryBankID == (int)Timex2068DefaultMemoryBanksIDsEnum.HOME)
+                {
+                    // Cartridge HOME bank information
+                    listRet.Add(new String[2] { "HOME Memory Bank ROM", "/ROMCS & /EXROM signals high (+5V)" });
                 }
             }
             catch (Exception ex)
@@ -338,11 +380,11 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                 nextByte = (int)structDCK.MemoryBankChunkType[i];
                 if ((nextByte & CHUNK_IS_RAM_FLAG) == CHUNK_IS_RAM_FLAG)
                 {
-
+                    // Ignore the RAM chunk type, as it is present in the cartridge file
                 }
                 if ((nextByte & CHUNK_MEM_PRESENT_FLAG) == CHUNK_MEM_PRESENT_FLAG)
                 {
-
+                    // Ignore the memory chunk type, as it is present in the cartridge file
                 }
                 if ((nextByte & CHUNK_RESERVED_MASK) == 0)
                 {
@@ -430,17 +472,12 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
                     if (this.MemoryBankID == (int)Timex2068DefaultMemoryBanksIDsEnum.EXROM)
                     {
                         // Fix the partial decoding 
-                        // This memory bank is only partially decoded (memory bank chunk 2), so the Extension ROM is shadowed in 8 KB chunks
-                        // from addresses 16384 to 24575 ([4000h-5FFFh])
-                        if (i == 2)
-                        {
-                            this.MemoryBanksChunks[0].SetMemoryChunk(this.MemoryBanksChunks[2].GetMemoryChunk());
-                            this.MemoryBanksChunks[1].SetMemoryChunk(this.MemoryBanksChunks[2].GetMemoryChunk());
-                        }
-                        else
-                        {
-                            this.MemoryBanksChunks[i].SetMemoryChunk(this.MemoryBanksChunks[2].GetMemoryChunk());
-                        }
+                        // This memory bank is only partially decoded, so the Extension ROM memory bank chunk 0
+                        // is mirrored in 8 KB chunks from addresses 0 to 24575 ([0000h-1FFFh])
+                        //if (i == 0)
+                        //{
+                        //    this.MemoryBanksChunks[1].SetMemoryChunk(this.MemoryBanksChunks[0].GetMemoryChunk());
+                        //}
                     }
                     else if (this.MemoryBankID == (int)Timex2068DefaultMemoryBanksIDsEnum.DOCK)
                     {

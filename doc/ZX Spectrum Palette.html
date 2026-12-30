@@ -371,7 +371,7 @@
               <li>
                 <small><i>
                 Color number 0 + BRIGHT <span style="color:white; background:#000000;">&quot;Bright&quot; (#00000)</span> is displayed by some clones (specially on NTSC computers)
-                as <span style="color:white; background:#AAAAAA;">Dark Gray (#AAAAAA)</span>.
+                as <span style="color:white; background:#555555;">Dark Gray (#555555)</span>.
                 </i></small>
               </li>
               <li>
@@ -379,7 +379,7 @@
                 On Sinclair ZX Spectrum +128K (Toastrack) and Sinclair ZX Spectrum +2 (Gray), if connected to a CGA monitor by the RGBI connector, the displayed
                 colors are the ones for the CGA standard palette, being the most significant changes:<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;- color number 0 + BRIGHT (CGA 8) <span style="color:white; background:#000000;">&quot;Bright&quot; Black (#00000)</span> is displayed as
-                <span style="color:white; background:#AAAAAA;">Dark Gray (#AAAAAA)</span>;<br>
+                <span style="color:white; background:#555555;">Dark Gray (#555555)</span>;<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;- color number 6 <span style="color:white; background:#D8D800;">Yellow (#D8D800)</span> is displayed as
                 <span style="color:white; background:#AA5500;">Brown (#AA5500)</span>;
                 </i></small>
@@ -388,6 +388,13 @@
                 <small><i>
                 Colors are order by GRBI, because that way they are order from the dark colors to the bright colors and that simplifies the conversion to gray scale on
                 black-and-white TVs and monochrome monitors (green, amber and blue phosphor) and improves image quality;
+                </i></small>
+              </li>
+              <li>
+                <small><i>
+                The color values for the dark colors are 85% of the maximum value (216/0xD8) and the color values for the bright colors are 100% of the maximum value (255/0xFF).<br>
+                The 85% voltage for dark colors is due to the way the ZX Spectrum ULA and Timex SCLD (and the equivalent on the clones) work:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;255 ⋅ 0.85 = 216.75 ≈ 216
                 </i></small>
               </li>
               <li>
@@ -437,6 +444,13 @@
         </tr>
       </tfoot>
     </table>
-    <p>&nbsp;</p>
+    <h2>References</h2>
+    <p>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/ZX_Spectrum_graphic_modes">ZX Spectrum Graphic Modes</a></li>
+        <li><a href="https://lunduke.substack.com/p/worst-color-palette-zx-spectrum-or">Worst color palette: ZX Spectrum or CGA?</a></li>
+        <li><a href="https://www.whoop.ee/post/hardware-zx-spectrum-colors.html">Hardware ZX Spectrum Colors</a></li>
+      </ul>
+    </p>
   </body>
 </html>

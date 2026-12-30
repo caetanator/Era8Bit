@@ -154,6 +154,10 @@
         width: none;
         hyphens: none;
       }
+      /* CSS Class Style for no border */
+      .classNoBorder {
+        border: 4px none #FFFFFF !important;
+      }
       /* CSS Class Style for no border on the bottom */
       .classNoBorderBottom {
         border-bottom: 4px none #FFFFFF !important;
@@ -178,6 +182,10 @@
       .classTextAlingCenter {
         text-align: center !important;
       }
+      /* CSS Class Style for text align right */
+      .classTextAlignRight {
+        text-align: right !important;
+      }
       /* CSS Class Style for center table in table cell */
       .classTableInTableCenter {
         margin-top: 4px;
@@ -201,15 +209,6 @@
       .divCode code {
         background-color: inherit;
         line-height: 20px;
-      }
-      .textAlignLeft {
-        text-align: left !important;
-      }
-      .textAlignRight {
-        text-align: right !important;
-      }
-      .textAlignCenter {
-        text-align: center !important;
       }
       /* Override styles when printing */
       @media print {
@@ -418,7 +417,7 @@
       Microsoft created the Windows BMP v5 specification, on top of Windows BMP v4, by adding more ICM colour correction profiles support by external or 
       embed ICM profiles files.
     </p>
-    <p>&nbsp;</p>,
+    <p>&nbsp;</p>
     <h2>BMP File Structure According It's Version</h2>
     <table id="TableBMP">
       <thead>
@@ -640,17 +639,17 @@
             <table class="classTableInTableCenter" style="border: 1px solid #000000;">
               <tbody>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #0C0CFF;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #0C0CFF;">
                     <p style="text-align: center;">File Header v1</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #B0EFE0;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #B0EFE0;">
                     <p style="text-align: center;">Bitmap Header v1</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #F0F00F;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #F0F00F;">
                     <p style="text-align: center;">
                       Color Palette v1<br>
                       <span style="color: #FF0000; font-size: 10px;">* SEMI-OPTIONAL *</span>
@@ -658,7 +657,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #FF00FF;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #FF00FF;">
                     <p style="text-align: center;">
                       Gap 1<br>
                       <span style="color: #FF0000; font-size: 10px;">* OPTIONAL *</span>
@@ -666,7 +665,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #00FF00;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #00FF00;">
                     <p style="text-align: center;">Bitmap Data</p>
                   </td>
                 </tr>
@@ -677,17 +676,17 @@
             <table class="classTableInTableCenter" style="border: 1px solid #000000;">
               <tbody>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #0C0CFF;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #0C0CFF;">
                     <p style="text-align: center;">File Header v1</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #BAEFFF;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #BAEFFF;">
                     <p style="text-align: center;">Bitmap Header v2</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #FFFF00;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #FFFF00;">
                     <p style="text-align: center;">
                       Color Palette v2<br>
                       <span style="color: #FF0000; font-size: 10px;">* SEMI-OPTIONAL *</span>
@@ -695,7 +694,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #FF00FF;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #FF00FF;">
                     <p style="text-align: center;">
                       Gap 1<br>
                       <span style="color: #FF0000; font-size: 10px;">* OPTIONAL *</span>
@@ -703,7 +702,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 140px; background-color: #00FF00;">
+                  <td style="border: 1px solid #000000 !important; border-collapse: collapse; width: 160px; background-color: #00FF00;">
                     <p style="text-align: center;">Bitmap Data</p>
                   </td>
                 </tr>
@@ -1792,9 +1791,6 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           <th>Field Name</th>
           <th style="max-width: 500px;">Purpose</th>
         </tr>
-        <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPV0INFOHEADER <span style="color: #00FF00;">(16 Bytes)</span></td>
-        </tr>
       </thead>
       <tbody>
         <tr>
@@ -1876,7 +1872,7 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           </td>
         </tr>
         <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPINFOHEADER <span style="color: #00FF00;">(40 Bytes)</span></td>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPV0INFOHEADER <span style="color: #00FF00;">(16 Bytes)</span></td>
         </tr>
         <tr>
           <td>0010h</td>
@@ -2035,7 +2031,7 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           </td>
         </tr>
         <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPV2INFOHEADER <span style="color: #00FF00;">(52 Bytes)</span></td>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPINFOHEADER <span style="color: #00FF00;">(40 Bytes)</span></td>
         </tr>
         <tr>
           <td>0028h</td>
@@ -2068,7 +2064,7 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           </td>
         </tr>
         <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPV3INFOHEADER <span style="color: #00FF00;">(56 Bytes)</span></td>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPV2INFOHEADER <span style="color: #00FF00;">(52 Bytes)</span></td>
         </tr>
         <tr>
           <td>0034h</td>
@@ -2081,7 +2077,7 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           </td>
         </tr>
         <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPV4HEADER <span style="color: #00FF00;">(108 Bytes)</span></td>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPV3INFOHEADER <span style="color: #00FF00;">(56 Bytes)</span></td>
         </tr>
         <tr>
           <td>0038h</td>
@@ -2225,7 +2221,7 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           </td>
         </tr>
         <tr>
-          <td colspan="5" style="background: #000000; colour: #FFFFFF">Windows BITMAPV5HEADER <span style="color: #00FF00;">(124 Bytes)</span></td>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPV4HEADER <span style="color: #00FF00;">(108 Bytes)</span></td>
         </tr>
         <tr>
           <td>006Ch</td>
@@ -2313,6 +2309,9 @@ RGBQUAD ColorPalette_RGBA[] = loadColorPalette_RGBA(BitmapInfoHeader.biClrImport
           <td class="classTextAlingLeft">
             Padding. Reserved for future use. Must be 0.
           </td>
+        </tr>
+        <tr>
+          <td colspan="5" style="background: #000000; color: #FFFFFF">Windows BITMAPV5HEADER <span style="color: #00FF00;">(124 Bytes)</span></td>
         </tr>
       </tbody>
     </table>

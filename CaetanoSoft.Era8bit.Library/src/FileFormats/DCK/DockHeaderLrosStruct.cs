@@ -1,3 +1,35 @@
+/**
+ * DockHeaderLrosStruct.cs
+ *
+ * PURPOSE
+ *  This is a library to read and write the contents of 8-bit related files (.TZX, .TAP, .DCK, .IMG, etc.).
+ *  This class read and writes from the .DCK media file format that stores Timex Command Cartridges for the 
+ *  Timex Sinclair/Computer 2068 (TS2068/TC2068) and Unipolbrit Komputer 2086 (UK2086).
+ *
+ * CONTACTS
+ *  Bug reports and feature requests for the "Era 8-bit -- Library" project:
+ *      https://github.com/caetanator/Era8Bit
+ *
+ * COPYRIGHT
+ *  Copyright (C) 2016-2026  José Caetano Silva
+ *  
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *  
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * HISTORY
+ *  2016-12-01: Created.
+ */
+ 
 using System.Runtime.InteropServices;
 
 namespace CaetanoSoft.Era8bit.FileFormats.DCK
@@ -7,7 +39,7 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
     /// that contains a DOCK memory bank with a LROS (Language ROM Oriented Software) program.<br />
     /// The contained program must be written in Z80 Machine Code and this information helps to execute it.<br />
     /// All LROS cartridges will auto-start as soon the Operating System initialization is complete.
-    /// <para>See <see href="https://timex.comboios.info/tscart.html">Timex Computer World - Timex Command Cartridges</see> for more information.</para>
+    /// <para>See <see href="https://loadzx.com/timexcomputerworld/timex-cartridge/">Timex Computer World - Timex Command Cartridges</see> for more information.</para>
     /// </summary>
     /// <remarks>
     /// The 5 bytes little-endian structure at memory location 0 (0000H), as the following representation:
@@ -117,8 +149,25 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
         public ushort StartingCode;
 
         /// <summary>
-        /// The memory chunk specification. When writing to the Horizontal Select Register (Port F4H), 
-        /// the Chunk Specification is High Active
+        /// The memory chunk specification.
+        /// <para>
+        /// Bits 0-7 represent Chunks 0-7 respectively in the Dock Bank 
+        /// in the Low Active format as follows:
+        /// <list type="bullet">
+        ///     <item>
+        ///	        <term>0</term>
+        ///			<description>Not in use at startup</description>
+        ///	    </item>
+        ///		<item>
+        ///			<term>1</term>
+        ///			<description>In use at startup</description>
+        ///		</item>
+        ///	</list>
+        /// </para>
+        /// <para><strong>NOTE:</strong> 
+        /// When writing to the Horizontal Select Register (Port F4H), 
+        /// the Chunk Specification is High Active.
+        /// </para>
         /// </summary>
         public byte MemoryChunkSpecification;
     }

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en-uk" dir="ltr">
+  <!-- HTML v5 Head -->
+  <head>
+    <!-- * Metadata * -->
+    <meta charset="utf-8">
+    <meta name="robots" content="nofollow">
+    <meta name="description" content="DCK File Format.">
+    <meta name="keywords" content="Jos&eacute; Caetano Silva, CaetanoSoft, TS2068, TC2068, UK2086, TCC, DCK, Timex, Cartridge, DOCK">
+    <meta name="author" content="&copy; 2016-2026 Jos&eacute; Caetano Silva. All Rights Reserved.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Copyright Link -->
+    <link rel="copyright" href="http://creativecommons.org/licenses/by-sa/3.0/">
+    <!-- * Page Shortcut Icon * -->
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <!-- * Page Title * -->
+    <title>DCK File Format</title>
+    <!-- * Cascading Style Sheets v3.0 * -->
+    <style>
+      /* HTML BODY Tag Default Style */
+      body {
+        width: auto;
+        height: auto;
+        margin: 20px;
+        border-width: 0;
+        padding: 0;
+        background-color: #FFFFFF;
+        color: #000000;
+        text-align: left;
+        vertical-align: top;
+        font: normal 12pt "DejaVu Sans", Tahoma, Verdana, Arial, Helvetica, sans-serif;
+        align-items: center;
+        align-content: space-evenly;
+        justify-content: space-evenly;
+      }
+      /* HTML P Tag Default Style */
+      p {
+        text-align: justify;
+        hyphens: auto;
+      }
+      /* HTML UL Tag Default Style */
+      ul {
+        list-style-position: outside;
+        list-style-type: disc;
+        vertical-align: middle;
+        align-items: center;
+      }
+      /* HTML LI Tag Default Style */
+      li {
+        vertical-align: top;
+        align-items: center;
+      }
+      /* HTML H1 Tag Default Style */
+      h1 {
+        color: #0C0CFF;
+        font-family: "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-size: 24pt;
+        font-weight: bold !important;
+        text-align: center;
+        text-decoration: underline;
+      }
+      /* HTML H2 Tag Default Style */
+      h2 {
+        color: #0C0CFF;
+        font-family: "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-size: 18pt;
+        font-weight: bold;
+      }
+      /* HTML H3 Tag Default Style */
+      h3 {
+        color: #0C0CFF;
+        font-family: "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-size: 14pt;
+        font-weight: bold !important;
+        text-align: left;
+        text-decoration: underline;
+      }
+      /* HTML PRE Tag Default Style */
+      pre {
+        margin: 0;
+        margin-left: auto;
+        margin-right: auto;
+        border-width: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+        inline-size: min-content;
+        overflow-wrap: break-word;
+      }
+      /* HTML CODE Tag Default Style */
+      code {
+        font-family: "DejaVu Sans Mono", "Lucida Console", Lucida, "Courier New", Courier, monospace;
+        font-size: 12pt;
+        background-color: #C5EDC9;
+      }
+      /* HTML CAPTION Tag Default Style */
+      caption {
+        font-family: "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-size: 12pt !important;
+      }
+      /* HTML TABLE Tag Default Style */
+      table {
+        border: none;
+        border-collapse: collapse;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 94%;
+      }
+      /* HTML TH Tag Default Style */
+      th {
+        background-color: #F0F0F0;
+        border: 4px solid #000000;
+        border-collapse: collapse;
+        padding: 4px;
+        width: auto;
+        height: auto;
+        text-align: center;
+        vertical-align: middle;
+        font: normal 12pt "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-weight: bold;
+        hyphens: none;
+      }
+      /* HTML TD Tag Default Style */
+      td {
+        border: 4px solid #000000;
+        border-collapse: collapse;
+        padding: 4px;
+        width: auto;
+        height: auto;
+        text-align: center;
+        vertical-align: middle;
+        font: normal 12pt "DejaVu Sans", Tahoma, Verdana, Arial, Helvetica, sans-serif;
+        hyphens: auto;
+      }
+      td ul {
+        list-style-position: outside;
+        margin: 0;
+        border-width: 0;
+        padding: 0;
+      }
+      td ul li {
+        margin-left: 30px;
+        border-width: 0;
+        padding: 2px;
+        vertical-align: middle;
+        align-items: center;
+      }
+      .classTdAsTh {
+        background-color: #F0F0F0;
+        text-align: left;
+        font: normal 12pt "DejaVu Serif", Garamond, Georgia, "Times New Roman", Times, serif;
+        font-weight: bold;
+        width: none;
+        hyphens: none;
+      }
+      /* CSS Class Style for no border */
+      .classNoBorder {
+        border: 4px none #FFFFFF !important;
+      }
+      /* CSS Class Style for no border on the bottom */
+      .classNoBorderBottom {
+        border-bottom: 4px none #FFFFFF !important;
+      }
+      /* CSS Class Style for no border on the top */
+      .classNoBorderTop {
+        border-top: 4px none #FFFFFF !important;
+      }
+      /* CSS Class Style for no border on the left */
+      .classNoBorderLeft {
+        border-left: 4px none #FFFFFF !important;
+      }
+      /* CSS Class Style for no background colour */
+      .classNoBackgroundColor {
+        background-color: transparent !important;
+      }
+      /* CSS Class Style for text align left */
+      .classTextAlingLeft {
+        text-align: left !important;
+      }
+      /* CSS Class Style for text align center */
+      .classTextAlingCenter {
+        text-align: center !important;
+      }
+      /* CSS Class Style for text align right */
+      .classTextAlignRight {
+        text-align: right !important;
+      }
+      /* CSS Class Style for center table in table cell */
+      .classTableInTableCenter {
+        margin-top: 4px;
+        margin-bottom: 4px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      /* CSS Class Style for DIV CODE */
+      .divCode {
+        background: repeating-linear-gradient( 180deg, #C5EDC9, #C5EDC9 20px, #FEFEFE 20px, #FEFEFE 40px);
+        margin-top: 0;
+        margin-bottom: 0;
+        margin-left: 24px;
+        margin-right: 24px;
+        padding: 0;
+        border: 0 1px 0 1px;
+        border-color: #CFCFCF;
+        border-style: none dashed none dashed;
+        max-width: 94%;
+      }
+      .divCode code {
+        background-color: inherit;
+        line-height: 20px;
+      }
+      /* Override styles when printing */
+      @media print {
+        body {
+          size: A4;
+          margin: 1.5cm;
+        }
+        h1 {
+          page-break-before: always;
+        }
+        h1, h2, h3, h4, h5 {
+          page-break-after: avoid;
+        }
+        table, figure {
+          page-break-inside: avoid;
+        }
+      }
+      /* Override styles when printing as a book */
+      /* Target all pages */
+      @page {
+        body {
+          size: A4;
+          margin: 1.5cm;
+        }
+        h1 {
+          page-break-before: always;
+        }
+        h1, h2, h3, h4, h5 {
+          page-break-after: avoid;
+        }
+        table, figure {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+    <!-- * ECMA JavaScript v6.0/2015 * -->
+    <script>
+      // @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-v3-or-Later
+      
+      // @license-end
+    </script>
+  </head>
+  <!-- * HTML v5 Body * -->
+  <body lang="en">
+    <h1>DCK File Format</h1>
+    <h2>Description</h2>
+    <p>
+    The <b>DCK</b> (DOCK) was created for the <a href="https://worldofspectrum.net/warajevo/">Warajevo ZX Spectrum Emulator</a>, for MS-DOS</a>.<br>
+    It's used to store virtual images of cartridges made for the TIMEX/Sinclair 2068 (TS2068), TIMEX Computer 2068 (TC2068) and Unipolbrit Komputer 2086(UK2068).
+    </p>
+    <p>
+    DCK files keeps information about memory content of various Timex
+    memory expansions, and information which chunks of extra memory are RAM chunks
+    and which chunks are ROM chunks. Such files have relatively simple format. At
+    the beginning of a DCK file, a nine-byte header is located:
+    </p>
+    <table id="Table1">
+      <caption><b>Table 1:</b> DCK file header structure</caption>
+      <thead>
+        <tr>
+          <th>Offset#</th>
+          <th>Size (Bytes)</th>
+          <th>Type</th>
+          <th>Field Name</th>
+          <th style="max-width: 500px;">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0000h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>ID</td>
+          <td class="classTextAlingLeft" style="max-width: 500px;">
+            Banks ID according to convention used in various routines from the TS2068 ROM:
+            <table id="tableIDs">
+             <thead> 
+              <tr>
+                <th style="width: 60px;">ID #</th>
+                <th>Acronym</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">0:</td>
+                <td>DOCK</td>
+                <td class="classTextAlingLeft">DOCK Bank - Normal TS2068/TC2068/UK2086 Timex Command Cartridge (TCC)</td>
+              </tr>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">1–253:</td>
+                <td><i>Reserved</i></td>
+                <td class="classTextAlingLeft">Reserved for the never released TIMEX/Sinclair 2060 (TS2060) - &quot;Bus Expansion Unit&quot; (BEU) 64 KB RAM/ROM banks expansions</td>
+              </tr>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">254:</td>
+                <td>EXROM</td>
+                <td class="classTextAlingLeft">EXROM Bank - Special TS2068/TC2068/UK2086 TCC – Insert's RAM or ROM chunks into EXROM bank; Disables the EXROM ROM ghost mirroring</td>
+              </tr>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">255:</td>
+                <td>HOME</td>
+                <td class="classTextAlingLeft">HOME Bank - Special TC2068/UK2086 TCC – Disables the internal HOME ROM & EXROM ROM and replaces the HOME ROM</td>
+              </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>0001h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk0Type</td>
+          <td Rowspan="8" class="classTextAlingLeft" style="max-width: 500px;">
+          </td>
+        </tr>
+        <tr>
+          <td>0002h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk1Type</td>
+        </tr>
+        <tr>
+          <td>0003h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk2Type</td>
+        </tr>
+        <tr>
+          <td>0004h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk3Type</td>
+        </tr>
+        <tr>
+          <td>0005h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk4Type</td>
+        </tr>
+        <tr>
+          <td>0006h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk5Type</td>
+        </tr>
+        <tr>
+          <td>0007h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk6Type</td>
+        </tr>
+        <tr>
+          <td>0008h</td>
+          <td>1</td>
+          <td>8‐bit unsigned</td>
+          <td>BankChunk7Type</td>
+        </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+After the first byte, following eight bytes corresponds to eight 8K chunks in the bank.
+Organization of each byte is as follows:
+
+    bit D0: 0 = read - only chunk, 
+	        1 = read / write chunk
+    bit D1: 0 = memory image for corresponding chunk is not present in DCK file, 
+            1 = memory image is present in DCK file
+    bits D2 - D7: reserved (all zeros)
+
+To be more precise, these bytes will have the following values:
+
+   0, for non - existent chunks(reading from such chunks must return default values for given bank; for 
+      example, #FF in DOCK bank, and ghost images of 8K Timex EXROM in EXROM bank).
+   1, for RAM chunks, where initial RAM content is not given(in Warajevo, such chunks will be initially 
+      filled with zeros)
+   2, for ROM chunks
+   3, for RAM chunks where initial RAM content is given(this is need to allow saving content of expanded 
+      RAM; also this is useful for emulating non-volatile battery-protected RAM expansions).
+
+After the header, a pure binary image of each chunk is stored in DCK file. That's all if only one bank is stored 
+in DCK file. Else, after the memory image, a new 9-byte header for next bank follows, and so on.</p>
+    <p>&nbsp;</p>
+    <h2>References</h2>
+    <p>
+      <ul>
+        <li><a href="https://worldofspectrum.net/warajevo/Fformats.html#dck">Warajevo Emulator - DCK File Format Documentation</a></li>
+        <li><a href="https://loadzx.com/timexcomputerworld/timex-cartridge/">Timex Cartridge Documentation</a></li>
+        <li><a href="http://trastero.speccy.org/cosas/JL/CartuchosTimex/ROM-EPROM.html">Cartuchos Timex TS2068 / TC2068</a></li>
+        <li><a href="https://www.hal.varese.it/filesmuseo/sinclair/spectrumfaq/fileform.html#DCK">Speccy Emulator - DCK File Format Documentation</a></li>
+      </ul>
+    </p>
+  </body>
+</html>

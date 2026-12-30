@@ -1,3 +1,35 @@
+/**
+ * DockHeaderArosStruct.cs
+ *
+ * PURPOSE
+ *  This is a library to read and write the contents of 8-bit related files (.TZX, .TAP, .DCK, .IMG, etc.).
+ *  This class read and writes from the .DCK media file format that stores Timex Command Cartridges for the 
+ *  Timex Sinclair/Computer 2068 (TS2068/TC2068) and Unipolbrit Komputer 2086 (UK2086).
+ *
+ * CONTACTS
+ *  Bug reports and feature requests for the "Era 8-bit -- Library" project:
+ *      https://github.com/caetanator/Era8Bit
+ *
+ * COPYRIGHT
+ *  Copyright (C) 2016-2026  José Caetano Silva
+ *  
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *  
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * HISTORY
+ *  2016-12-01: Created.
+ */
+
 using System.Runtime.InteropServices;
 
 namespace CaetanoSoft.Era8bit.FileFormats.DCK
@@ -7,7 +39,7 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
     /// that contains a DOCK memory bank with an AROS (Application ROM Oriented Software) program.<br />
     /// It serves to identify what kind of program is contained (Timex BASIC or Z80 Machine Code) and 
     /// other information to start it.
-    /// <para>See <see href="https://timex.comboios.info/tscart.html">Timex Computer World - Timex Command Cartridges</see> for more information.</para>
+    /// <para>See <see href="https://loadzx.com/timexcomputerworld/timex-cartridge/">Timex Computer World - Timex Command Cartridges</see> for more information.</para>
     /// </summary>
     /// <remarks>
     /// The 8 bytes little-endian structure at memory location 32768 (8000H), as the following representation:
@@ -137,7 +169,7 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
         ///     <item>
         ///         <term>1 (<c>DockArosLanguageTypeEnum.BASIC</c>)</term>
         ///         <description>
-        ///			Timex 2068 BASIC [with optional machine code]
+        ///			Timex 2068 BASIC [with optional Z80 Machine Code]
         ///			</description>
         ///     </item>
         ///     <item>
@@ -165,8 +197,25 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
         public ushort StartingCode;
 
         /// <summary>
-        /// The memory chunk specification. When writing to the Horizontal Select Register (Port F4H), 
-        /// the Chunk Specification is High Active
+        /// The memory chunk specification.
+        /// <para>
+        /// Bits 0-7 represent Chunks 0-7 respectively in the Dock Bank 
+        /// in the Low Active format as follows:
+        /// <list type="bullet">
+        ///     <item>
+        ///	        <term>0</term>
+        ///			<description>Not in use at startup</description>
+        ///	    </item>
+        ///		<item>
+        ///			<term>1</term>
+        ///			<description>In use at startup</description>
+        ///		</item>
+        ///	</list>
+        /// </para>
+        /// <para><strong>NOTE:</strong> 
+        /// When writing to the Horizontal Select Register (Port F4H), 
+        /// the Chunk Specification is High Active.
+        /// </para>
         /// </summary>
         public byte MemoryChunkSpecification;
 
@@ -188,10 +237,11 @@ namespace CaetanoSoft.Era8bit.FileFormats.DCK
         public byte AutoStartSpecification;
 
         /// <summary>
-        /// Number of bytes of RAM to be reserved for machine code variables, stored in LSB MSB order.
-        /// <para>When setting the AROS Overhead parameter requesting RAM space for machine code variables, 
-        /// 21 + n bytes (15H + n) must be requested where n is the number of bytes needed. 
-        /// The machine language variables area then starts at 6 85 5H immediately following the 21-byte CHANS area.</para>
+        /// Number of bytes of RAM to be reserved for machine code variables, stored in LSB MSB order.<br />
+        /// <para>When setting the AROS Overhead parameter requesting RAM space for machine code variables,<br />
+        /// 21 + n bytes (15H + n) must be requested where n is the number of bytes needed.<br />
+        /// This preserves the 21-byte CHANS area starting at 26688 (6840H).<br />
+        /// The reserved area then starts at 26709 (6855H) (or 31488 (7B15H) when the second display file is open).</para>
         /// <para><strong>NOTE:</strong> This does not apply to an AROS that contains both BASIC and machine code.</para>
         /// </summary>
         public ushort ReservedRAM;

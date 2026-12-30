@@ -6,16 +6,24 @@
  *  This interface defines the methods necessary for all the media file types.
  *
  * CONTACTS
- *  E-mail regarding any portion of the "CaetanoSoft.Era8bit.MediaFormat" project:
- *      José Caetano Silva, jcaetano@users.sourceforge.net
+ *  Bug reports and feature requests for the "Era 8-bit -- Library" project:
+ *      https://github.com/caetanator/Era8Bit
  *
  * COPYRIGHT
- *  This file is distributed under the terms of the GNU General Public
- *  License (GPL) v3. Copies of the GPL can be obtained from:
- *      ftp://prep.ai.mit.edu/pub/gnu/GPL
- *  Each contributing author retains all rights to their own work.
- *
- *  (C)2016-2017 José Caetano Silva
+ *  Copyright (C) 2016-2021  José Caetano Silva
+ *  
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *  
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * HISTORY
  *  2016-12-20: Created.
