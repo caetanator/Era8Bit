@@ -256,20 +256,20 @@
     <h1>DCK File Format</h1>
     <h2>Description</h2>
     <p>
-    The <b>DCK</b> (DOCK) was created for the <a href="https://worldofspectrum.net/warajevo/">Warajevo ZX Spectrum Emulator</a>, for MS-DOS</a>.<br>
-    It's used to store virtual images of cartridges made for the TIMEX/Sinclair 2068 (TS2068), TIMEX Computer 2068 (TC2068) and Unipolbrit Komputer 2086(UK2068).
+    The <b>DCK</b> (DOCK) was created for the <a href="https://worldofspectrum.net/warajevo/">Warajevo ZX Spectrum Emulator</a> for MS-DOS</a>.<br>
+    It is used to store virtual images of cartridges designed for the TIMEX/Sinclair 2068 (TS2068), TIMEX Computer 2068 (TC2068), and Unipolbrit Komputer 2086 (UK2068).
     </p>
     <p>
-    DCK files keeps information about memory content of various Timex
-    memory expansions, and information which chunks of extra memory are RAM chunks
-    and which chunks are ROM chunks. Such files have relatively simple format. At
-    the beginning of a DCK file, a nine-byte header is located:
+    DCK files contain information regarding the memory contents of various Timex memory 
+    expansions, as well as data specifying which additional memory blocks correspond to 
+    RAM and which correspond to ROM. These files have a relatively simple format. At the 
+    beginning of a DCK file, there is a nine-byte header:
     </p>
     <table id="Table1">
       <caption><b>Table 1:</b> DCK file header structure</caption>
       <thead>
         <tr>
-          <th>Offset#</th>
+          <th>Offset #</th>
           <th>Size (Bytes)</th>
           <th>Type</th>
           <th>Field Name</th>
@@ -283,7 +283,7 @@
           <td>8‐bit unsigned</td>
           <td>ID</td>
           <td class="classTextAlingLeft" style="max-width: 500px;">
-            Banks ID according to convention used in various routines from the TS2068 ROM:
+            Bank ID, following the convention used in various TS2068 ROM routines:
             <table id="tableIDs">
              <thead> 
               <tr>
@@ -296,22 +296,22 @@
               <tr>
                 <td class="classTextAlignRight" style="width: 60px;">0:</td>
                 <td>DOCK</td>
-                <td class="classTextAlingLeft">DOCK Bank - Normal TS2068/TC2068/UK2086 Timex Command Cartridge (TCC)</td>
+                <td class="classTextAlingLeft">DOCK Bank - Standard TS2068/TC2068/UK2086 Timex Command Cartridge (TCC)</td>
               </tr>
               <tr>
                 <td class="classTextAlignRight" style="width: 60px;">1–253:</td>
                 <td><i>Reserved</i></td>
-                <td class="classTextAlingLeft">Reserved for the never released TIMEX/Sinclair 2060 (TS2060) - &quot;Bus Expansion Unit&quot; (BEU) 64 KB RAM/ROM banks expansions</td>
+                <td class="classTextAlingLeft">Reserved for the never released TIMEX/Sinclair 2060 (TS2060) - &quot;Bus Expansion Unit&quot; (BEU) 64 KB banks of RAM/ROM Expansion Unit (REU)</td>
               </tr>
               <tr>
                 <td class="classTextAlignRight" style="width: 60px;">254:</td>
                 <td>EXROM</td>
-                <td class="classTextAlingLeft">EXROM Bank - Special TS2068/TC2068/UK2086 TCC – Insert's RAM or ROM chunks into EXROM bank; Disables the EXROM ROM ghost mirroring</td>
+                <td class="classTextAlingLeft">EXROM Bank - Special TS2068/TC2068/UK2086 TCC – Inserts RAM or ROM blocks into the EXROM bank; Disables the EXROM ROM shadow mirroring</td>
               </tr>
               <tr>
                 <td class="classTextAlignRight" style="width: 60px;">255:</td>
                 <td>HOME</td>
-                <td class="classTextAlingLeft">HOME Bank - Special TC2068/UK2086 TCC – Disables the internal HOME ROM & EXROM ROM and replaces the HOME ROM</td>
+                <td class="classTextAlingLeft">HOME Bank - Special TC2068/UK2086 TCC – Disables the internal HOME ROM and the EXROM ROM, replacing the HOME ROM</td>
               </tr>
               </tbody>
             </table>
@@ -323,6 +323,39 @@
           <td>8‐bit unsigned</td>
           <td>BankChunk0Type</td>
           <td Rowspan="8" class="classTextAlingLeft" style="max-width: 500px;">
+            Memory type for the bank's 8 KB block Chunk 0–7:
+            <table id="tableBankChunkType">
+             <thead> 
+              <tr>
+                <th style="width: 60px;">Bit #</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">0:</td>
+                <td class="classTextAlingLeft">
+                  <ul>
+                    <li>0 ‐ Read-Only</li>
+                    <li>1 ‐ Read/Write</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">1:</td>
+                <td class="classTextAlingLeft">
+                  <ul>
+                    <li>0 ‐ Memory image is not present in DCK file</li>
+                    <li>1 ‐ Memory image is present in DCK file</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="classTextAlignRight" style="width: 60px;">2–7:</td>
+                <td class="classTextAlingLeft">Reserved – All zeros (0)</td>
+              </tr>
+              </tbody>
+            </table>
           </td>
         </tr>
         <tr>
@@ -369,32 +402,24 @@
         </tr>
       </tbody>
     </table>
-
-
-
-
-
-After the first byte, following eight bytes corresponds to eight 8K chunks in the bank.
-Organization of each byte is as follows:
-
-    bit D0: 0 = read - only chunk, 
-	        1 = read / write chunk
-    bit D1: 0 = memory image for corresponding chunk is not present in DCK file, 
-            1 = memory image is present in DCK file
-    bits D2 - D7: reserved (all zeros)
-
-To be more precise, these bytes will have the following values:
-
-   0, for non - existent chunks(reading from such chunks must return default values for given bank; for 
-      example, #FF in DOCK bank, and ghost images of 8K Timex EXROM in EXROM bank).
-   1, for RAM chunks, where initial RAM content is not given(in Warajevo, such chunks will be initially 
-      filled with zeros)
-   2, for ROM chunks
-   3, for RAM chunks where initial RAM content is given(this is need to allow saving content of expanded 
-      RAM; also this is useful for emulating non-volatile battery-protected RAM expansions).
-
-After the header, a pure binary image of each chunk is stored in DCK file. That's all if only one bank is stored 
-in DCK file. Else, after the memory image, a new 9-byte header for next bank follows, and so on.</p>
+    <p>
+      More precisely, these bytes will have the following values:
+      <ul>
+        <li>0 ‐ for non-existent blocks (reading from such blocks should return the default values 
+          for the bank in question; for example, 255/FFH in the DOCK bank, and 8 KB Timex EXROM 
+          ROM shadow images in the EXROM bank);</li>
+        <li>1 ‐ for RAM blocks where the initial RAM content is not provided (in Warajevo, such 
+          blocks will be initially filled with zeros ‐ 0);</li>
+        <li>2 ‐ for ROM chunks present in the DCK file; </li>
+        <li>3 ‐ for RAM blocks where the initial RAM content is provided (this is necessary to 
+          allow the content of expanded RAM to be saved; it is also useful for emulating 
+          non-volatile, battery-backed RAM expansions).</li>
+      </ul>
+    </p>
+      Following the header, a raw binary image of each block is stored in the DCK file.<br>
+      If only one bank is stored in the DCK file, that is the end of it.<br>
+      Otherwise, the memory image is followed by a new 9-byte header for the next bank, and so on.
+    </p>
     <p>&nbsp;</p>
     <h2>References</h2>
     <p>
